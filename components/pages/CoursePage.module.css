@@ -1,0 +1,1384 @@
+/* Course detail page — measurements follow the 1440px Figma course frames
+   (container 1200px, 120px side margins). Per-stream colours and section gaps are
+   theme variables below; per-course overrides arrive as inline custom properties. */
+
+.page {
+  --course-ink: var(--purple-900);
+  --course-eyebrow: var(--purple-500);
+  --course-tint: #f2edf7;
+  --course-line: #bda2e0;
+  --stat-1: #e1adcf;
+  --stat-2: #d99cc4;
+  --stat-3: #d58bbb;
+  --hero-stops: #fff6e1 0%, #eab2c9 29.8%, #e091bd 44.7%, #d66fb2 59.6%, #d58bbb 100%;
+  --hero-base: #d58bbb;
+  --panel-bg: var(--course-tint);
+  --career-bg: #ffffff;
+  --bubble: rgba(242, 237, 247, 0.8);
+  --faq-bg: var(--course-tint);
+  --faq-border: transparent;
+  --band-bg: #eefaff;
+  --head-w: 829px;
+  --list-text-w: 372px;
+  --why-text-w: 412px;
+  --why-list-gap: 50px;
+  --feature-copy-gap: 15px;
+
+  /* Section gaps (fashion values) */
+  --gap-overview: 70px;
+  --gap-learn: 75px;
+  --gap-hybrid: 57px;
+  --gap-handsOn: 72px;
+  --gap-feature: 75px;
+  --gap-careers: 50px;
+  --gap-audience: 100px;
+  --gap-why: 40px;
+  --gap-faq: 52px;
+}
+
+.page:global(.theme-interior) {
+  --course-eyebrow: var(--purple-900);
+  --overview-title: var(--purple-900);
+  --course-line: #f3c863;
+  --stat-1: #ffc847;
+  --stat-2: #ffbc22;
+  --stat-3: #faaf00;
+  --hero-stops: #fff6e1 0%, #eaa400 59.6%, #fcb614 100%;
+  --hero-base: #fcb614;
+  --panel-bg: #ffebbd;
+  --career-bg: #fffbf2;
+  --bubble: rgba(255, 235, 189, 0.25);
+  --head-w: 877px;
+  --list-text-w: 400px;
+  --why-text-w: 480px;
+  --why-list-gap: 32px;
+  --feature-copy-gap: 10px;
+
+  --gap-overview: 60px;
+  --gap-learn: 90px;
+  --gap-hybrid: 60px;
+  --gap-handsOn: 60px;
+  --gap-feature: 90px;
+  --gap-careers: 100px;
+  --gap-why: 100px;
+  --gap-faq: 100px;
+}
+
+.page:global(.theme-digital) {
+  --course-eyebrow: var(--purple-900);
+  --overview-title: var(--purple-900);
+  --course-line: #63c8f3;
+  --overview-copy-w: 544px;
+  --stat-1: #67c2e8;
+  --stat-2: #27aae1;
+  --stat-3: #0497d4;
+  --hero-stops: #e1f6ff 0%, #0c9bd7 59.6%, #27aae1 100%;
+  --hero-base: #27aae1;
+  --career-bg: #f2fbff;
+  --bubble: rgba(189, 235, 255, 0.25);
+  --faq-bg: #f9f6fb;
+  --faq-border: #63c8f3;
+  --head-w: 877px;
+  --list-text-w: 400px;
+  --why-text-w: 480px;
+  --why-list-gap: 32px;
+  --feature-copy-gap: 10px;
+
+  --gap-overview: 100px;
+  --gap-learn: 150px;
+  --gap-hybrid: 120px;
+  --gap-handsOn: 40px;
+  --gap-feature: 120px;
+  --gap-careers: 120px;
+  --gap-audience: 120px;
+  --gap-why: 130px;
+  --gap-faq: 140px;
+}
+
+.mark {
+  display: block;
+  width: 113px;
+  height: 48px;
+}
+
+.eyebrow {
+  font-size: 14px;
+  font-weight: 700;
+  line-height: normal;
+  text-transform: uppercase;
+  color: var(--course-eyebrow);
+}
+
+/* Large centred / left display heading (Outfit Black 55/60). */
+.display {
+  font-family: var(--font-heading);
+  font-size: 55px;
+  font-weight: 900;
+  line-height: 60px;
+  color: var(--course-ink);
+}
+
+.displayMd {
+  font-size: 48px;
+  line-height: 56px;
+}
+
+.lead {
+  margin-top: 10px;
+  font-family: var(--font-heading);
+  font-size: 25px;
+  line-height: 32px;
+  color: #000000;
+}
+
+.copy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--copy-gap, 25px);
+  font-family: var(--font-heading);
+  font-size: 20px;
+  line-height: 25px;
+  color: #000000;
+}
+
+.copy p {
+  white-space: pre-line;
+}
+
+.copy strong,
+.dotList strong {
+  font-weight: 700;
+}
+
+/* ---------- Hero ---------- */
+
+.hero {
+  position: relative;
+  height: var(--hero-h, 437px);
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 700px calc(var(--hero-h, 437px) * 1.0755) at 75.3% 62.7%, var(--hero-stops)),
+    var(--hero-base);
+}
+
+/* Shared frame for uncropped photos (see Photo in CoursePage.tsx). */
+.photo {
+  position: relative;
+  overflow: hidden;
+}
+
+.photoImg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.heroImage {
+  position: absolute;
+  top: var(--image-top, 0px);
+  left: calc(50% - 720px + var(--image-left));
+  width: var(--image-w);
+  height: var(--image-h);
+  max-width: none;
+  pointer-events: none;
+}
+
+/* Up to 1440px this equals the design position; on wider screens the photo follows the
+   right edge of the viewport instead of stopping where the 1440px frame ends. */
+.heroImagePinned {
+  left: max(calc(50% - 720px + var(--image-left)), calc(100% - 1440px + var(--image-left)));
+}
+
+.heroInner {
+  position: relative;
+  padding-top: var(--content-top, 52px);
+}
+
+.heroTitle {
+  max-width: var(--title-w, 679px);
+  white-space: pre-line;
+  font-family: var(--font-heading);
+  font-size: 64px;
+  font-weight: 700;
+  line-height: 60px;
+  color: #ffffff;
+}
+
+.heroTitle span {
+  color: var(--purple-900);
+}
+
+.heroTagline {
+  max-width: 712px;
+  margin-top: var(--gap-tagline, 24px);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 19px;
+  color: #ffffff;
+}
+
+.heroText {
+  max-width: var(--desc-w, 545px);
+  margin-top: var(--gap-desc, 10px);
+  font-size: 16px;
+  line-height: normal;
+  color: #ffffff;
+}
+
+.heroTagline + .heroText {
+  max-width: var(--desc-w, 600px);
+}
+
+.heroCta {
+  margin-top: var(--gap-cta, 10px);
+  min-width: 119px;
+}
+
+/* Interior and digital courses: button label in the banner colour (button stays white). */
+.page:global(.theme-interior) .heroCta,
+.page:global(.theme-digital) .heroCta {
+  color: var(--hero-base);
+}
+
+/* ---------- Stats bar (overlaps the hero) ---------- */
+
+.statsWrap {
+  position: relative;
+  z-index: 1;
+  margin-top: calc(-1 * var(--stats-overlap, 50px));
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  height: 105px;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
+}
+
+.stat {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding-right: 58px;
+  color: #ffffff;
+}
+
+.stat:nth-child(1) {
+  background: var(--stat-1);
+}
+
+.stat:nth-child(2) {
+  background: var(--stat-2);
+}
+
+.stat:nth-child(3) {
+  background: var(--stat-3);
+}
+
+.statValueWrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: var(--font-heading);
+  line-height: normal;
+}
+
+.statLabel {
+  font-size: 15px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.statValue {
+  font-size: 36px;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.stat:nth-child(2) .statValue {
+  font-size: 44px;
+}
+
+.statUnit {
+  font-size: 16px;
+  text-transform: uppercase;
+}
+
+.statText {
+  max-width: var(--stat-text-w, 150px);
+  font-family: var(--font-heading);
+  font-size: 20px;
+  font-weight: 900;
+  line-height: 25px;
+}
+
+/* ---------- Overview ---------- */
+
+.overview {
+  display: grid;
+  grid-template-columns: 606px minmax(0, 1fr);
+  gap: 51px;
+  align-items: center;
+  margin-top: var(--gap-overview);
+}
+
+.overviewImage {
+  width: 100%;
+  height: auto;
+  border-radius: 36px;
+}
+
+.overviewText .eyebrow {
+  margin-top: 20px;
+}
+
+.overviewTitle {
+  max-width: 543px;
+  margin-top: 6px;
+  font-family: var(--font-heading);
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 36px;
+  text-transform: capitalize;
+  color: var(--overview-title, #000000);
+}
+
+.overviewCopy {
+  max-width: var(--overview-copy-w, 525px);
+  margin-top: 20px;
+}
+
+/* ---------- What you will learn ---------- */
+
+.skills {
+  padding-top: var(--gap-learn);
+}
+
+.centerHead {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 11px;
+  text-align: center;
+}
+
+.centerHead h2 {
+  max-width: var(--head-w);
+}
+
+.skillsSubtitle {
+  font-family: var(--font-heading);
+  font-size: 16px;
+  line-height: normal;
+  color: var(--course-ink);
+}
+
+/* Shared icon-card rows: each row is centred, cards keep their design width. */
+.skillRows,
+.careerRows {
+  display: flex;
+  flex-direction: column;
+  gap: var(--row-gap, 32px);
+}
+
+.skillRows {
+  margin-top: 20px;
+}
+
+.skillRow,
+.projectRow,
+.careerRow {
+  display: flex;
+  justify-content: var(--row-justify, center);
+  gap: var(--card-gap, 10px);
+  width: 100%;
+}
+
+.skillCard {
+  display: flex;
+  flex: 0 1 var(--card-w, 232px);
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+  height: var(--card-h, 153px);
+  padding: var(--card-pad, 10px);
+  border: 1px solid var(--course-tint);
+  border-radius: 15px;
+  background: #ffffff;
+  font-family: var(--font-heading);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 25px;
+  color: #000000;
+  transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease);
+}
+
+.skillCard:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 30px -16px rgba(67, 32, 91, 0.25);
+}
+
+.cardIcon {
+  flex-shrink: 0;
+  align-self: flex-start;
+  object-fit: contain;
+}
+
+.cardsCentered li {
+  align-items: center;
+  text-align: center;
+}
+
+.cardsCentered .cardIcon {
+  align-self: center;
+}
+
+/* Curriculum columns (digital "What you will learn" and hands-on band). */
+.learnColumns {
+  margin-top: 40px;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: repeat(3, 318px);
+  justify-content: space-between;
+  align-items: start;
+  text-align: left;
+}
+
+.columnTitle {
+  font-family: var(--font-heading);
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 35px;
+  color: var(--course-ink);
+}
+
+.columns .columnList {
+  --list-gap: 24px;
+  max-width: none;
+  margin-top: 24px;
+  padding-left: 0;
+  font-size: 18px;
+  line-height: 22px;
+}
+
+.columns .columnList li {
+  max-width: 318px;
+  padding-right: 0;
+}
+
+.columns .columnList li::before {
+  top: 3px;
+}
+
+/* ---------- AI-integrated hybrid learning ---------- */
+
+.hybrid {
+  position: relative;
+  margin-top: var(--gap-hybrid);
+  padding: 48px 0 56px;
+  overflow: hidden;
+  background: #ffffff;
+  box-shadow: inset 0 4px 27.6px 5px rgba(57, 26, 97, 0.23);
+}
+
+.bubbles span {
+  position: absolute;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--bubble);
+}
+
+.hybridInner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.hybridLabel {
+  margin-top: 20px;
+  font-family: var(--font-heading);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 25px;
+  color: var(--course-ink);
+}
+
+.hybridTitle {
+  line-height: 58px;
+}
+
+.hybridAccent {
+  color: var(--pink);
+}
+
+.hybridLead,
+.hybridFoot {
+  font-family: var(--font-heading);
+  font-size: 20px;
+  line-height: 25px;
+  color: #000000;
+}
+
+.hybridLead strong {
+  font-weight: 700;
+}
+
+.hybridLead {
+  max-width: 457px;
+  margin-top: 10px;
+}
+
+.hybridFoot {
+  max-width: 479px;
+  margin-top: 18px;
+}
+
+.hybridCards {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+  max-width: calc(var(--per-row) * 230px + (var(--per-row) - 1) * 20px);
+  margin-top: 20px;
+}
+
+.hybridCards li {
+  display: flex;
+  flex: 0 0 230px;
+  flex-direction: column;
+  align-items: center;
+  height: 205px;
+  padding: 27px 10px 0;
+  border-radius: 14px;
+  background: #ffffff;
+  box-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
+}
+
+.hybridCards h3 {
+  margin-top: 16px;
+  font-family: var(--font-heading);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 20px;
+  color: #000000;
+}
+
+.hybridCards h3 small {
+  display: block;
+  font-size: 14px;
+  line-height: 22px;
+  text-transform: none;
+}
+
+.hybridCards p {
+  max-width: 210px;
+  margin-top: 7px;
+  font-family: var(--font-heading);
+  font-size: 14px;
+  line-height: normal;
+  color: #000000;
+}
+
+/* Wide variant: 250×240 cards, longer intro (interior & digital). */
+.hybridWide {
+  padding-bottom: 60px;
+}
+
+.hybridWide .hybridTitle {
+  margin-top: 0;
+}
+
+.hybridWide .hybridLead,
+.hybridWide .hybridFoot {
+  max-width: 733px;
+}
+
+.hybridWide .hybridLead {
+  margin-top: 20px;
+}
+
+.hybridWide .hybridCards {
+  gap: 10px;
+  max-width: calc(var(--per-row) * 250px + (var(--per-row) - 1) * 10px);
+  margin-top: 42px;
+}
+
+.hybridWide .hybridCards li {
+  flex-basis: 250px;
+  height: 240px;
+  padding: 27px 20px 0;
+}
+
+.hybridWide .hybridCards h3 {
+  text-transform: capitalize;
+}
+
+.hybridWide .hybridCards p {
+  margin-top: 16px;
+}
+
+.hybridWide .hybridFoot {
+  margin-top: 40px;
+}
+
+/* ---------- Hands-on: icon panel ---------- */
+
+.projects {
+  --row-gap: 25px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--row-gap);
+  margin-top: var(--gap-handsOn);
+  padding: 10px 25px 25px;
+  border-radius: 20px;
+  background: var(--panel-bg);
+  text-align: center;
+}
+
+.projectsTitle {
+  margin-bottom: -15px;
+  font-family: var(--font-heading);
+  font-size: 25px;
+  font-weight: 700;
+  line-height: 25px;
+  color: #000000;
+}
+
+.page:global(.theme-interior) .projectsTitle {
+  color: var(--course-ink);
+}
+
+.projectsSubtitle {
+  font-family: var(--font-heading);
+  font-size: 20px;
+  line-height: 25px;
+  color: #000000;
+}
+
+.projectRow li {
+  display: flex;
+  flex: 0 1 var(--card-w, 280px);
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-width: 0;
+  min-height: var(--card-h, 118px);
+  padding: var(--card-pad, 10px);
+  border-radius: 15px;
+  background: #ffffff;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: normal;
+  color: #000000;
+}
+
+.projectRow .cardIcon {
+  align-self: center;
+  width: var(--icon-size, 50px);
+  height: var(--icon-size, 50px);
+}
+
+/* ---------- Hands-on: curriculum band (digital) ---------- */
+
+.band {
+  padding: 80px 0 100px;
+  background: var(--band-bg);
+}
+
+.bandSubtitle {
+  font-family: var(--font-heading);
+  font-size: 20px;
+  line-height: 25px;
+  color: #000000;
+}
+
+.bandColumns {
+  margin-top: 48px;
+}
+
+/* Band column titles are 358px wide in the design (columns stay on the 318px grid). */
+.bandColumns .columnTitle {
+  margin-right: -40px;
+}
+
+/* ---------- Two-column feature (portfolio, industry connect, list blocks) ---------- */
+
+.feature {
+  display: grid;
+  grid-template-columns: 525px 606px;
+  justify-content: space-between;
+  margin-top: var(--gap-feature);
+}
+
+.featureImageLeft {
+  grid-template-columns: 606px 525px;
+}
+
+.featureImageLeft .featureImage {
+  order: -1;
+}
+
+.featureTop {
+  align-items: start;
+}
+
+.featureTop .featureText {
+  padding-top: 33px;
+}
+
+.featureCentered {
+  align-items: center;
+}
+
+.handsOnFeature {
+  margin-top: var(--gap-handsOn);
+}
+
+.featureText .eyebrow {
+  margin-top: 17px;
+}
+
+.featureTitle {
+  max-width: 500px;
+  margin-top: 16px;
+  font-family: var(--font-heading);
+  font-size: 50px;
+  font-weight: 700;
+  line-height: 50px;
+  text-transform: capitalize;
+  color: var(--course-ink);
+}
+
+.eyebrow + .featureTitle {
+  margin-top: 10px;
+}
+
+.featureTitleBlack {
+  font-weight: 900;
+}
+
+.featureCopy {
+  margin-top: var(--feature-copy-gap);
+}
+
+.dotList.featureList {
+  margin-top: 32px;
+  padding-left: 0;
+}
+
+.featureFoot {
+  margin-top: 32px;
+  font-family: var(--font-heading);
+  font-size: 20px;
+  line-height: 25px;
+  color: #000000;
+}
+
+.featureImage {
+  width: 100%;
+  height: auto;
+  border-radius: 36px;
+}
+
+/* ---------- Careers ---------- */
+
+.careers {
+  padding-top: var(--gap-careers);
+}
+
+.careers .display {
+  margin-top: 10px;
+}
+
+.careersEyebrow {
+  margin-top: 16px;
+}
+
+.careersEyebrow + .display {
+  margin-top: 10px;
+}
+
+.careersCentered {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.careersCentered .lead {
+  max-width: 1061px;
+}
+
+.careerRows {
+  --row-justify: flex-start;
+  margin-top: 31px;
+  gap: var(--row-gap, 20px);
+}
+
+.careersCentered .careerRows {
+  --row-justify: center;
+  width: 100%;
+}
+
+.careerRow {
+  gap: var(--card-gap, 15px);
+}
+
+.careerRow li {
+  display: flex;
+  flex: 0 1 var(--card-w, 228px);
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  height: var(--card-h, 118px);
+  padding: var(--card-pad, 10px);
+  border: 1px solid var(--course-tint);
+  border-radius: 15px;
+  background: var(--career-bg);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 19px;
+  color: #000000;
+  transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease);
+}
+
+.careerRow li:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 30px -16px rgba(67, 32, 91, 0.25);
+}
+
+.careerRow .cardIcon {
+  width: var(--icon-size, 50px);
+  height: var(--icon-size, 50px);
+}
+
+/* ---------- Who should enrol ---------- */
+
+.audience {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 597px;
+  gap: 3px;
+  align-items: start;
+  margin-top: var(--gap-audience);
+}
+
+.audience .display {
+  margin-top: 23px;
+}
+
+.dotList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--list-gap, 24px);
+  max-width: calc(91px + var(--list-text-w));
+  padding-left: 43px;
+  font-size: 20px;
+  line-height: normal;
+  color: #000000;
+}
+
+.dotList li {
+  position: relative;
+  padding-left: 48px;
+  white-space: pre-line;
+}
+
+.dotList li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 5px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--dot);
+}
+
+.featureList {
+  max-width: 508px;
+}
+
+.audienceList {
+  margin-top: 40px;
+}
+
+/* ---------- Why choose ---------- */
+
+.why {
+  display: grid;
+  grid-template-columns: var(--why-w, 427px) minmax(0, 1fr);
+  gap: var(--why-gap, 38px);
+  margin-top: var(--gap-why);
+  padding-left: var(--why-indent, 0px);
+}
+
+.whyCentered {
+  align-items: center;
+}
+
+.whyImage {
+  width: 100%;
+  height: auto;
+  border-radius: 20px;
+}
+
+.whyText {
+  padding-top: 32px;
+}
+
+.whyCentered .whyText {
+  padding-top: 0;
+}
+
+.whyText .display {
+  max-width: 740px;
+  margin-top: 10px;
+}
+
+.whySubtitle {
+  margin-top: 10px;
+  font-family: var(--font-heading);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 25px;
+  color: var(--course-ink);
+}
+
+.whyList {
+  max-width: calc(91px + var(--why-text-w));
+  margin-top: var(--why-list-gap);
+}
+
+/* ---------- FAQs ---------- */
+
+.faqs {
+  margin-top: var(--gap-faq);
+  padding: 46px 0 52px;
+  border-block: 1px solid var(--faq-border);
+  background: var(--faq-bg);
+  box-shadow: inset 0 10px 10px -6px rgba(67, 32, 91, 0.3);
+}
+
+.faqTitle {
+  font-family: var(--font-heading);
+  font-size: 55px;
+  font-weight: 900;
+  line-height: 60px;
+  color: var(--course-ink);
+}
+
+.faqLead {
+  margin-top: 22px;
+  padding-left: 15px;
+  font-size: 20px;
+  line-height: 24px;
+  color: #000000;
+}
+
+.faqList {
+  margin-top: 24px;
+}
+
+.faqListNoLead {
+  margin-top: 20px;
+}
+
+.faq {
+  border-bottom: 2px solid var(--course-line);
+}
+
+.faq summary {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 20px 20px 18px 15px;
+  font-size: 20px;
+  line-height: 24px;
+  color: #000000;
+  list-style: none;
+  cursor: pointer;
+}
+
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.faqIcon {
+  position: relative;
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+}
+
+.faqIcon::before,
+.faqIcon::after {
+  content: "";
+  position: absolute;
+  inset: 7px 0 auto;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--course-line);
+  transition: transform 0.25s var(--ease);
+}
+
+.faqIcon::after {
+  transform: rotate(90deg);
+}
+
+.faq[open] .faqIcon::after {
+  transform: rotate(0deg);
+}
+
+.faq p {
+  max-width: 1000px;
+  padding: 0 20px 20px 15px;
+  font-size: 16px;
+  line-height: 1.5;
+  color: #333333;
+}
+
+/* ---------- Tablet ---------- */
+
+@media (max-width: 1199px) {
+  .heroMasked {
+    mask: none !important;
+    -webkit-mask: none !important;
+  }
+
+  .heroImage {
+    top: 0;
+    left: auto;
+    right: -40px;
+    width: 52vw;
+    height: 100%;
+    opacity: 0.9;
+  }
+
+  .heroTitle {
+    max-width: 560px;
+    font-size: 52px;
+    line-height: 52px;
+  }
+
+  .heroText,
+  .heroTagline {
+    max-width: 460px;
+  }
+
+  .stat {
+    padding-right: 0;
+  }
+
+  .overview,
+  .feature,
+  .why {
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    padding-left: 0;
+  }
+
+  .featureImageLeft {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .featureTitle {
+    font-size: 42px;
+    line-height: 44px;
+  }
+
+  .display,
+  .faqTitle {
+    font-size: 46px;
+    line-height: 50px;
+  }
+
+  .displayMd {
+    font-size: 42px;
+    line-height: 48px;
+  }
+
+  /* Card rows reflow into a uniform 3-column grid. */
+  .skillRows,
+  .careerRows {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .skillRow,
+  .careerRow {
+    display: contents;
+  }
+
+  .skillCard,
+  .careerRow li {
+    height: auto;
+    min-height: 130px;
+  }
+
+  .projectRow {
+    flex-wrap: wrap;
+  }
+
+  .projectRow li {
+    flex: 0 1 calc((100% - 20px) / 3);
+  }
+
+  .columns {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 32px;
+  }
+
+  .hybridCards,
+  .hybridWide .hybridCards {
+    max-width: 100%;
+  }
+
+  .audience {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+}
+
+/* ---------- Mobile ---------- */
+
+@media (max-width: 767px) {
+  .hero {
+    height: auto;
+    padding-bottom: 90px;
+  }
+
+  .heroImage {
+    right: -30%;
+    width: 110%;
+    height: 100%;
+    opacity: 0.35;
+  }
+
+  .heroInner {
+    padding-top: 40px;
+  }
+
+  .heroTitle {
+    font-size: 36px;
+    line-height: 38px;
+  }
+
+  .heroTagline {
+    margin-top: 16px;
+  }
+
+  .heroText {
+    margin-top: 10px;
+  }
+
+  .heroCta {
+    margin-top: 20px;
+  }
+
+  .stats {
+    grid-template-columns: 1fr;
+    height: auto;
+  }
+
+  .stat {
+    justify-content: flex-start;
+    gap: 14px;
+    padding: 14px 20px;
+  }
+
+  .statText {
+    max-width: none;
+  }
+
+  .overview,
+  .feature,
+  .featureImageLeft,
+  .why {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    margin-top: 48px;
+  }
+
+  .overviewImage,
+  .featureImage,
+  .whyImage {
+    border-radius: 24px;
+  }
+
+  .whyImage {
+    max-height: 520px;
+  }
+
+  .feature .featureImage {
+    order: -1;
+  }
+
+  .featureTop .featureText,
+  .whyText {
+    padding-top: 0;
+  }
+
+  .overviewTitle {
+    font-size: 28px;
+    line-height: 32px;
+  }
+
+  .featureTitle {
+    font-size: 34px;
+    line-height: 38px;
+  }
+
+  .display,
+  .displayMd,
+  .faqTitle {
+    font-size: 34px;
+    line-height: 38px;
+  }
+
+  .lead {
+    font-size: 19px;
+    line-height: 25px;
+  }
+
+  .copy,
+  .hybridLead,
+  .hybridFoot,
+  .projectsSubtitle,
+  .bandSubtitle,
+  .featureFoot {
+    font-size: 17px;
+    line-height: 23px;
+  }
+
+  .skills {
+    padding-top: 56px;
+  }
+
+  .skillRows,
+  .careerRows {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .skillCard {
+    font-size: 16px;
+    line-height: 20px;
+  }
+
+  .learnColumns,
+  .bandColumns {
+    margin-top: 32px;
+  }
+
+  .columns {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .columnTitle {
+    font-size: 24px;
+    line-height: 30px;
+  }
+
+  .hybrid {
+    margin-top: 56px;
+    padding-bottom: 48px;
+  }
+
+  .hybridCards,
+  .hybridWide .hybridCards {
+    flex-direction: column;
+    align-items: center;
+    flex-wrap: nowrap;
+  }
+
+  .hybridCards li,
+  .hybridWide .hybridCards li {
+    flex: none;
+    width: min(100%, 300px);
+    height: auto;
+    padding-bottom: 20px;
+  }
+
+  .projects,
+  .handsOnFeature {
+    margin-top: 48px;
+  }
+
+  .projectRow li {
+    flex-basis: calc((100% - 10px) / 2);
+  }
+
+  .band {
+    padding: 56px 0 64px;
+  }
+
+  .careers {
+    padding-top: 56px;
+  }
+
+  .careerRow li {
+    min-height: 110px;
+    font-size: 14px;
+  }
+
+  .audience {
+    margin-top: 64px;
+  }
+
+  .dotList {
+    padding-left: 0;
+    font-size: 17px;
+  }
+
+  .dotList li {
+    padding-left: 32px;
+  }
+
+  .dotList li::before {
+    top: 4px;
+    width: 14px;
+    height: 14px;
+  }
+
+  .audienceList,
+  .whyList,
+  .dotList.featureList {
+    margin-top: 28px;
+  }
+
+  .why {
+    padding-left: 0;
+  }
+
+  .faqs {
+    margin-top: 56px;
+  }
+
+  .faq summary {
+    padding: 16px 4px;
+    font-size: 17px;
+  }
+
+  .faqLead {
+    padding-left: 4px;
+    font-size: 17px;
+  }
+
+  .faq p {
+    padding: 0 4px 16px;
+  }
+}

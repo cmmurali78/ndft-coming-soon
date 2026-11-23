@@ -1,0 +1,119 @@
+/* Leadership card — Figma "About Us": 383px card, 10px inset photo, badge, name, rule, bio, LinkedIn pill. */
+
+.card {
+  display: flex;
+  flex-direction: column;
+  padding: 10px;
+  border: 1px solid #e1d5ef;
+  border-radius: 24px;
+  background: #ffffff;
+}
+
+.photo {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 364 / 274;
+  overflow: hidden;
+  border-radius: 16px;
+  background: var(--lavender-300);
+}
+
+.photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+
+.placeholder {
+  font-family: var(--font-heading);
+  font-size: 56px;
+  font-weight: 700;
+  color: var(--purple-700);
+  opacity: 0.6;
+}
+
+.role {
+  align-self: flex-start;
+  height: 28px;
+  margin-top: 10px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: #c7b0e5;
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 28px;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+.name {
+  margin-top: 10px;
+  padding: 0 10px;
+  font-family: var(--font-heading);
+  font-size: 25px;
+  font-weight: 900;
+  line-height: 30px;
+  color: var(--purple-900);
+}
+
+.bio {
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+  margin-top: 11px;
+  padding: 10px 10px 0;
+  border-top: 1px solid #e1d5ef;
+}
+
+.bio p {
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 17px;
+  color: #000000;
+}
+
+.readMore {
+  align-self: flex-start;
+  margin: 10px 0 0 10px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 17px;
+  color: #bda2e0;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+.readMore:hover {
+  color: var(--purple-500);
+}
+
+.linkedin {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  align-self: flex-start;
+  height: 40px;
+  margin-top: 25px;
+  padding: 0 16px 0 18px;
+  border-radius: 999px;
+  background: #563174;
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #ffffff;
+  transition: background-color 0.2s var(--ease), transform 0.2s var(--ease);
+}
+
+.linkedin:hover {
+  background: var(--purple-900);
+  transform: translateY(-1px);
+}

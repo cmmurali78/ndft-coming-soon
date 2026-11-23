@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { applyHref, streamColorVar, streamLinks } from "@/lib/navigation";
+import { applyHref, isInStream, streamColorVar, streamLinks, type StreamLink } from "@/lib/navigation";
 
 function SearchField({ id }: { id: string }) {
   return (
@@ -20,11 +20,105 @@ function SearchField({ id }: { id: string }) {
   );
 }
 
+const Chevron = () => (
+  <svg width="8" height="14" viewBox="0 0 8 14" fill="none" aria-hidden="true">
+    <path d="m1.5 1.5 5 5.5-5 5.5" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+  </svg>
+);
+
+/** Stream pill: the label links to the stream page; the ▾ arrow toggles the course dropdown
+    (closes on outside click, Esc or choosing a course). */
+function StreamNavItem({
+  link,
+  active,
+  open,
+  onToggle,
+  onClose,
+}: {
+  link: StreamLink;
+  active: boolean;
+  open: boolean;
+  onToggle: () => void;
+  onClose: () => void;
+}) {
+  if (!link.courses?.length) {
+    return (
+      <Link
+        href={link.href}
+        className={`nav-pill nav-pill--${link.color}${active ? " is-active" : ""}`}
+        aria-current={active ? "page" : undefined}
+      >
+        {link.label}
+      </Link>
+    );
+  }
+
+  const menuId = `nav-menu-${link.color}`;
+  return (
+    <div className={`nav-item nav-pill--${link.color}${open ? " is-open" : ""}`} data-nav-item>
+      <div className={`nav-pill nav-pill--split nav-pill--${link.color}${active ? " is-active" : ""}`}>
+        <Link href={link.href} className="nav-pill__link" aria-current={active ? "page" : undefined} onClick={onClose}>
+          {link.label}
+        </Link>
+        <button
+          type="button"
+          className="nav-pill__toggle"
+          aria-expanded={open}
+          aria-controls={menuId}
+          aria-label={`${open ? "Hide" : "Show"} ${link.footerLabel} courses`}
+          onClick={onToggle}
+        >
+          <svg width="10" height="6" viewBox="0 0 10 6" fill="none" aria-hidden="true">
+            <path d="m1 1 4 4 4-4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+        </button>
+      </div>
+      <div id={menuId} className="nav-menu" role="region" aria-label={`${link.footerLabel} courses`}>
+        <ul>
+          {link.courses.map((course) => (
+            <li key={course.label}>
+              <Link href={course.href} className="nav-menu__link" onClick={onClose}>
+                <span>
+                  <span className="nav-menu__title">{course.label}</span>
+                  <span className="nav-menu__tag">{course.tagline}</span>
+                </span>
+                <Chevron />
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  );
+}
+
 export default function Header() {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
   const closeMenu = () => setMenuOpen(false);
   const apply = applyHref(pathname);
+
+  /** Which stream's course dropdown is open (by stream href), if any. */
+  const [openStream, setOpenStream] = useState<string | null>(null);
+  const closeStream = () => setOpenStream(null);
+
+  useEffect(() => {
+    if (!openStream) return;
+    const onPointerDown = (e: PointerEvent) => {
+      if (!(e.target as Element | null)?.closest("[data-nav-item]")) setOpenStream(null);
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      document.querySelector<HTMLElement>(".nav-item.is-open .nav-pill__toggle")?.focus();
+      setOpenStream(null);
+    };
+    document.addEventListener("pointerdown", onPointerDown);
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("pointerdown", onPointerDown);
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [openStream]);
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -72,19 +166,16 @@ export default function Header() {
           <SearchField id="header-search" />
 
           <nav className="site-nav" aria-label="Primary">
-            {streamLinks.map((link) => {
-              const active = pathname === link.href;
-              return (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  className={`nav-pill nav-pill--${link.color}${active ? " is-active" : ""}`}
-                  aria-current={active ? "page" : undefined}
-                >
-                  {link.label}
-                </Link>
-              );
-            })}
+            {streamLinks.map((link) => (
+              <StreamNavItem
+                key={link.href}
+                link={link}
+                active={isInStream(pathname, link.href)}
+                open={openStream === link.href}
+                onToggle={() => setOpenStream((current) => (current === link.href ? null : link.href))}
+                onClose={closeStream}
+              />
+            ))}
             <Link href="/franchise" className={`nav-link${pathname === "/franchise" ? " is-active" : ""}`}>
               Franchise
             </Link>
@@ -133,16 +224,33 @@ export default function Header() {
             Home
           </Link>
           {streamLinks.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              className={`menu-panel__link${pathname === link.href ? " is-active" : ""}`}
-              style={{ "--dot": streamColorVar[link.color] } as React.CSSProperties}
-              aria-current={pathname === link.href ? "page" : undefined}
-              onClick={closeMenu}
-            >
-              {link.label}
-            </Link>
+            <div key={link.href}>
+              <Link
+                href={link.href}
+                className={`menu-panel__link${pathname === link.href ? " is-active" : ""}`}
+                style={{ "--dot": streamColorVar[link.color] } as React.CSSProperties}
+                aria-current={pathname === link.href ? "page" : undefined}
+                onClick={closeMenu}
+              >
+                {link.label}
+              </Link>
+              {link.courses?.length ? (
+                <ul className="menu-panel__sub">
+                  {link.courses.map((course) => (
+                    <li key={course.label}>
+                      <Link
+                        href={course.href}
+                        className={`menu-panel__sublink${pathname === course.href ? " is-active" : ""}`}
+                        aria-current={pathname === course.href ? "page" : undefined}
+                        onClick={closeMenu}
+                      >
+                        {course.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              ) : null}
+            </div>
           ))}
           <Link
             href="/franchise"

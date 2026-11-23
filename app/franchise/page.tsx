@@ -109,52 +109,53 @@ export default function FranchisePage() {
       {/* 2 ── The Opportunity ────────────────────────────────────────────── */}
       <section className={`container ${styles.opportunity}`}>
         <div className={styles.oppGrid}>
-          <div className={styles.oppCopy}>
-            <Mark />
-            <p className={styles.eyebrow}>The Opportunity</p>
-            <h2 className={styles.h2}>Creativity Is Becoming Big Business.</h2>
-            <p className={styles.bodyDark}>
-              India&rsquo;s media and entertainment industry is expanding, creating opportunities across digital media,
-              design and content. As AI and technology transform creative industries, demand for practical,
-              industry-relevant skills continues to evolve.
-            </p>
+          <div className={styles.oppLeft}>
+            <div className={styles.oppCopy}>
+              <Mark />
+              <p className={styles.eyebrow}>The Opportunity</p>
+              <h2 className={styles.h2}>Creativity is becoming big business.</h2>
+              <p className={styles.bodyDark}>
+                India&rsquo;s media and entertainment industry is expanding, creating opportunities across digital media,
+                design and content. As AI and technology transform creative industries, demand for practical,
+                industry-relevant skills continues to evolve.
+              </p>
+            </div>
+            <div className={styles.oppMatters}>
+              <h3 className={styles.h3}>Why this matters</h3>
+              <p className={styles.bodyDark}>
+                Creative fields are changing quickly across business, technology and culture.
+              </p>
+              <p className={styles.highlight}>
+                Position your business at the intersection of creativity, technology and education.
+              </p>
+            </div>
           </div>
-
-          <div className={styles.statsCard}>
-            <div className={styles.statsGrid}>
-              {stats.map((s) => (
-                <div key={s.note} className={styles.statTile}>
-                  <p className={styles.statValue}>
-                    {s.value}
-                    <span>{s.unit}</span>
-                  </p>
-                  <p className={styles.statNote}>{s.note}</p>
+          <div className={styles.oppRight}>
+            <div className={styles.statsCard}>
+              <div className={styles.statsGrid}>
+                {stats.map((s) => (
+                  <div key={s.note} className={styles.statTile}>
+                    <p className={styles.statValue}>
+                      {s.value}
+                      <span>{s.unit}</span>
+                    </p>
+                    <p className={styles.statNote}>{s.note}</p>
+                  </div>
+                ))}
+              </div>
+              <p className={styles.source}>
+                Source: FICCI–EY 2026 report. Figures refer to India&rsquo;s media and entertainment industry, not the
+                design education market.
+              </p>
+            </div>
+            <div className={styles.marketCard}>
+              {marketCards.map((c) => (
+                <div key={c.text} className={styles.marketTile}>
+                  <Image src={c.icon} alt="" width={36} height={36} className={styles.marketIcon} />
+                  <p>{c.text}</p>
                 </div>
               ))}
             </div>
-            <p className={styles.source}>
-              Source: FICCI–EY 2026 report. Figures refer to India&rsquo;s media and entertainment industry, not the
-              design education market.
-            </p>
-          </div>
-
-          <div className={styles.oppMatters}>
-            <h3 className={styles.h3}>Why This Matters</h3>
-            <p className={styles.bodyDark}>
-              Creative fields are changing quickly across business, technology and culture.
-            </p>
-            <p className={styles.highlight}>
-              Position your business at the intersection of creativity, technology and education.
-            </p>
-          </div>
-
-          <div className={styles.marketCard}>
-            {marketCards.map((c) => (
-              <div key={c.text} className={styles.marketTile}>
-                <Image src={c.icon} alt="" width={36} height={36} className={styles.marketIcon} />
-                <p>{c.text}</p>
-              </div>
-            ))}
           </div>
         </div>
       </section>
@@ -208,8 +209,8 @@ export default function FranchisePage() {
             <Image src="/images/franchise/wave.webp" alt="" width={1300} height={500} className={styles.whyMesh} unoptimized />
             <div className={styles.whyHeadCopy}>
               <Mark />
-              <p className={styles.eyebrow}>Why Franchise Naturals ADFT</p>
-              <h2 className={styles.h2}>A Creative Education Model Built For Tomorrow.</h2>
+              <p className={styles.eyebrow}>Why franchise naturals adft</p>
+              <h2 className={styles.h2}>a creative education model built for tomorrow.</h2>
             </div>
           </div>
           <div className={styles.whyGrid}>
@@ -240,8 +241,8 @@ export default function FranchisePage() {
               <p className={styles.bodyDark}>
                 Launch with a structured franchise model and support across key areas of your business.
               </p>
-              <a href="#investment" className={`btn ${styles.btnYellow}`}>
-                Explore The Investment Snapshot
+              <a href="#investment" className={styles.visionPill}>
+                Explore the investment snapshot
               </a>
             </div>
           </div>
@@ -265,7 +266,7 @@ export default function FranchisePage() {
       <section id="investment" className={`container ${styles.investment}`}>
         <div className={styles.investCopy}>
           <Mark />
-          <p className={styles.eyebrow}>Investment Snapshot</p>
+          <p className={styles.eyebrow}>Investment snapshot</p>
           <h2 className={styles.h2}>Build Your Creative Education Business.</h2>
           <p className={styles.bodyDark}>
             Indicative figures to start a conversation. Final investment depends on the centre, location, infrastructure
@@ -293,7 +294,7 @@ export default function FranchisePage() {
               <p className={styles.factMed}>₹25-30 Lakh</p>
             </div>
           </div>
-          <p className={styles.source}>
+          <p className={styles.sourceLg}>
             Indicative figures only. Final investment depends on the centre, location, infrastructure and commercial
             terms. Detailed cost breakup will be shared during the franchise discussion.
           </p>
@@ -304,8 +305,8 @@ export default function FranchisePage() {
       <section id="enquiry" className={`container ${styles.partner}`}>
         <div className={styles.partnerCopy}>
           <Mark />
-          <p className={styles.eyebrow}>Who Can Partner With Us?</p>
-          <h2 className={styles.h2}>Are You Ready To Build A Creative Education Business?</h2>
+          <p className={styles.eyebrow}>Who can partner with us?</p>
+          <h2 className={styles.h2}>Are You Ready to Build a Creative Education Business?</h2>
           <p className={styles.partnerIntro}>We welcome enquiries from:</p>
           <ul className={styles.audience}>
             {partnerAudience.map((a) => (
@@ -318,12 +319,12 @@ export default function FranchisePage() {
           <span className={styles.partnerDivider} />
           <div className={styles.partnerFacts}>
             <div>
-              <p className={styles.eyebrow}>Preferred Model</p>
-              <p className={styles.factMed}>Investor-Operator</p>
+              <p className={styles.eyebrow}>Preferred model</p>
+              <p className={styles.factMed}>Investor-operator</p>
             </div>
             <div>
-              <p className={styles.eyebrow}>Indicative Investment Capacity</p>
-              <p className={styles.factMed}>₹30–50 Lakh</p>
+              <p className={styles.eyebrow}>Indicative investment capacity</p>
+              <p className={styles.factMed}>₹30–50 lakh</p>
             </div>
           </div>
         </div>
@@ -354,7 +355,14 @@ export default function FranchisePage() {
               Speak To Our Franchise Expert
             </Link>
           </div>
-          <Image src="/images/franchise/map.webp" alt="" width={1400} height={1199} className={styles.cityMap} unoptimized />
+          <div className={styles.cityMap} aria-hidden="true">
+            <Image src="/images/franchise/map.webp" alt="" width={1400} height={1199} unoptimized />
+            {/* The map photo's paper is cut off at the image's left edge; Figma patches the missing
+                corner with this triangle. Drawn in the image's own pixel space so it scales with it. */}
+            <svg className={styles.cityMapPatch} viewBox="0 0 1400 1199" preserveAspectRatio="none">
+              <polygon points="1.5,375 1.5,494 -69.7,413.4" fill="#cbc4bb" />
+            </svg>
+          </div>
         </div>
       </section>
     </div>

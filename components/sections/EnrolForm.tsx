@@ -84,12 +84,12 @@ export default function EnrolForm({ stream }: { stream: string }) {
           <input type="hidden" name="stream" value={stream} />
           <div className={styles.row}>
             <label className={styles.field}>
-              <span className="visually-hidden">First Name</span>
-              <input name="firstName" placeholder="First Name" autoComplete="given-name" required />
-            </label>
-            <label className={styles.field}>
               <span className="visually-hidden">Last Name</span>
               <input name="lastName" placeholder="Last Name" autoComplete="family-name" required />
+            </label>
+            <label className={styles.field}>
+              <span className="visually-hidden">First Name</span>
+              <input name="firstName" placeholder="First Name" autoComplete="given-name" required />
             </label>
           </div>
           <label className={styles.field}>

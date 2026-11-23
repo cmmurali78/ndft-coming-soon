@@ -366,6 +366,10 @@ img {
   display: inline-flex;
   align-items: center;
   height: 30px;
+  background-color: transparent;
+  font-family: inherit;
+  line-height: 1;
+  cursor: pointer;
   padding: 0 12px;
   border: 1px solid var(--pill-color);
   border-radius: 999px;
@@ -396,6 +400,138 @@ img {
 
 .nav-pill--blue {
   --pill-color: var(--blue);
+}
+
+/* Stream course dropdown - Figma "Fashion & Costume Design" header:
+   477px panel, 1px stream-colour border, 24px radius, 7px below the pill, 82px rows. */
+
+.nav-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.nav-menu {
+  position: absolute;
+  z-index: 60;
+  top: calc(100% + 7px);
+  left: -4px;
+  width: 477px;
+  padding: 26px 36px 18px 40px;
+  border: 1px solid var(--pill-color);
+  border-radius: 24px;
+  background: #ffffff;
+  box-shadow: 0 12px 32px -8px rgba(67, 32, 91, 0.18);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(6px);
+  transition: opacity 0.2s var(--ease), transform 0.2s var(--ease), visibility 0s linear 0.2s;
+}
+
+/* While its course list is open, a pill takes the solid stream colour (same as the active pill). */
+.nav-item.is-open .nav-pill,
+.nav-item.is-open .nav-pill:hover {
+  background: var(--pill-color);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+/* Split pill: label links to the stream page, the arrow toggles the course list. */
+.nav-pill--split {
+  gap: 0;
+  padding: 0;
+  cursor: default;
+}
+
+.nav-pill__link {
+  display: inline-flex;
+  align-items: center;
+  height: 100%;
+  padding-left: 12px;
+  color: inherit;
+}
+
+.nav-pill__toggle {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 100%;
+  padding: 0 10px 0 6px;
+  border: 0;
+  border-radius: 0 999px 999px 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.nav-pill__toggle svg {
+  transition: transform 0.2s var(--ease);
+}
+
+.nav-item.is-open .nav-pill__toggle svg {
+  transform: rotate(180deg);
+}
+
+.nav-item.is-open .nav-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition-delay: 0s;
+}
+
+.nav-menu__link {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 8px;
+  align-items: center;
+  gap: 20px;
+  min-height: 82px;
+  margin: 0 -16px;
+  padding: 0 16px;
+  border-radius: 14px;
+  color: var(--purple-900);
+  transition: background-color 0.2s var(--ease);
+}
+
+.nav-menu__link:hover,
+.nav-menu__link:focus-visible {
+  background: color-mix(in srgb, var(--pill-color) 10%, #ffffff);
+}
+
+.nav-menu__link svg {
+  transition: transform 0.2s var(--ease);
+}
+
+.nav-menu__link:hover svg {
+  transform: translateX(3px);
+}
+
+.nav-menu__title {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 23px;
+  color: var(--purple-900);
+}
+
+.nav-menu__tag {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: 16px;
+  line-height: 20px;
+  color: var(--menu-accent, var(--pill-color));
+}
+
+.nav-item.nav-pill--yellow {
+  --menu-accent: #b98200;
+}
+
+/* The last (Digital) panel would run off narrower screens, so anchor it to the pill's right edge. */
+@media (max-width: 1439px) {
+  .nav-item:last-of-type .nav-menu {
+    left: auto;
+    right: -4px;
+  }
 }
 
 .nav-link {
@@ -518,6 +654,29 @@ img {
 
 .menu-panel__link:hover,
 .menu-panel__link.is-active {
+  background: var(--lavender-100);
+}
+
+.menu-panel__sub {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 2px 0 8px 36px;
+}
+
+.menu-panel__sublink {
+  display: block;
+  padding: 8px 12px;
+  border-radius: 10px;
+  font-family: var(--font-heading);
+  font-size: 15px;
+  line-height: 1.3;
+  color: var(--purple-900);
+  transition: background-color 0.2s var(--ease);
+}
+
+.menu-panel__sublink:hover,
+.menu-panel__sublink.is-active {
   background: var(--lavender-100);
 }
 
@@ -755,6 +914,7 @@ img {
 @media (max-width: 1199px) {
   .site-header .site-search,
   .site-nav .nav-pill,
+  .site-nav .nav-item,
   .site-nav .nav-link {
     display: none;
   }

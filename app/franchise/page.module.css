@@ -17,17 +17,22 @@
 .lavBand {
   width: 100%;
   max-width: calc(var(--container) + var(--gutter) * 2);
-  margin: 48px auto 0;
+  margin: 50px auto 0;
+  padding-bottom: 32px;
   border-radius: 23px;
   background: #f6f3f8;
 }
 
 .lavBand > section {
-  margin-top: 48px;
+  margin-top: 26px;
 }
 
 .lavBand > section:first-child {
   margin-top: 0;
+}
+
+.lavBand > section:last-child {
+  margin-top: 55px;
 }
 
 .mark {
@@ -39,6 +44,7 @@
 .eyebrow {
   font-size: 14px;
   font-weight: 700;
+  text-transform: uppercase;
   color: var(--purple-500);
 }
 
@@ -47,6 +53,7 @@
   font-size: 50px;
   font-weight: 700;
   line-height: 1;
+  text-transform: capitalize;
   color: #121212;
 }
 
@@ -55,6 +62,7 @@
   font-size: 24px;
   font-weight: 700;
   line-height: 1.125;
+  text-transform: capitalize;
   color: var(--purple-900);
 }
 
@@ -62,6 +70,7 @@
   font-family: var(--font-heading);
   font-size: 24px;
   font-weight: 700;
+  text-transform: capitalize;
   color: #121212;
 }
 
@@ -81,8 +90,15 @@
 
 .source {
   font-family: var(--font-heading);
-  font-size: 11px;
-  line-height: 1.45;
+  font-size: 10px;
+  line-height: 1.26;
+  color: #6b5a7a;
+}
+
+.sourceLg {
+  font-family: var(--font-heading);
+  font-size: 14px;
+  line-height: 1.26;
   color: #6b5a7a;
 }
 
@@ -193,39 +209,85 @@
   margin-top: 28px;
 }
 
-/* ── 2. The Opportunity ───────────────────────────────────────────────── */
+/* ── 2. The Opportunity ─────────────────────────────────────────────────
+   Figma: left column 525px at x119; right column 626px at x694, 80px lower. */
+
+.page > section.opportunity {
+  margin-top: 92px;
+}
 
 .oppGrid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 24px 40px;
+  grid-template-columns: 525px 626px;
+  justify-content: space-between;
   align-items: start;
+  margin-left: -1px;
+}
+
+.oppCopy .mark {
+  margin-bottom: 14px;
 }
 
 .oppCopy .eyebrow {
-  margin-bottom: 10px;
+  line-height: 17px;
 }
 
 .oppCopy .h2 {
-  margin-bottom: 16px;
+  margin-top: 10px;
+  line-height: 50px;
+}
+
+.oppCopy .bodyDark {
+  margin-top: 11px;
+  line-height: 25px;
+}
+
+.oppMatters {
+  margin-top: 45px;
+}
+
+.oppMatters .h3 {
+  line-height: 30px;
+}
+
+.oppMatters .bodyDark {
+  line-height: 25px;
+}
+
+.highlight {
+  display: block;
+  width: fit-content;
+  height: 28px;
+  margin-top: 11px;
+  padding: 0 5px;
+  border-radius: 6px;
+  background: var(--yellow);
+  font-family: var(--font-heading);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 28px;
+  white-space: nowrap;
+  color: var(--purple-900);
+}
+
+.oppRight {
+  display: flex;
+  flex-direction: column;
+  gap: 23px;
+  padding-top: 80px;
 }
 
 .statsCard {
-  padding: 22px;
+  padding: 30px 18px 14px;
   border-radius: 30px;
-  background: rgba(242, 237, 247, 0.5);
+  background: rgba(242, 237, 247, 0.6);
 }
 
+.statsGrid,
 .marketCard {
-  padding: 22px;
-  border-radius: 30px;
-  background: transparent;
-}
-
-.statsGrid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 12px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
 }
 
 .statTile {
@@ -234,11 +296,12 @@
   align-items: center;
   justify-content: center;
   gap: 6px;
+  height: 145px;
   padding: 22px 16px;
   border-radius: 14px;
   background: #ffffff;
+  box-shadow: 0 4px 12px rgba(67, 32, 91, 0.1);
   text-align: center;
-  min-height: 145px;
 }
 
 .statValue {
@@ -265,108 +328,99 @@
 
 .statsCard .source {
   margin-top: 16px;
-}
-
-.oppMatters {
-  align-self: start;
-}
-
-.oppMatters .h3 {
-  margin-bottom: 10px;
-}
-
-.highlight {
-  display: inline-block;
-  margin-top: 18px;
-  padding: 5px 12px;
-  border-radius: 6px;
-  background: var(--yellow);
-  font-family: var(--font-heading);
-  font-size: 15px;
-  font-weight: 700;
-  line-height: 1.26;
-  color: var(--purple-900);
+  padding-left: 17px;
+  line-height: 13px;
 }
 
 .marketCard {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 12px;
+  padding: 30px 18px 30px;
 }
 
 .marketTile {
   position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  padding: 16px 14px 16px 20px;
+  height: 145px;
+  padding: 21px 10px 0 24px;
   border-radius: 14px;
-  background: #f9f6fb;
-  min-height: 145px;
+  background: #f7f4fa;
+  box-shadow: 0 4px 12px rgba(67, 32, 91, 0.1);
 }
 
 .marketTile::before {
   content: "";
   position: absolute;
   left: 11px;
-  top: 16px;
-  bottom: 16px;
+  top: 17px;
   width: 3px;
+  height: 112px;
   border-radius: 2px;
   background: #9872cb;
 }
 
 .marketIcon {
-  color: #9872cb;
+  display: block;
+  width: 36px;
+  height: 36px;
 }
 
 .marketTile p {
+  margin-top: 18px;
   font-family: var(--font-heading);
   font-size: 12px;
-  line-height: 1.26;
+  line-height: 15px;
   color: var(--purple-900);
 }
 
-/* ── 3. About ─────────────────────────────────────────────────────────── */
+/* ── 3. About (inside the lavender band; Figma box 1237×344) ─────────── */
 
 .aboutCard {
   display: grid;
-  grid-template-columns: 1fr 1.25fr;
-  gap: 40px;
-  align-items: center;
-  padding: 32px 36px;
-  border-radius: 23px;
-  background: #f6f3f8;
+  grid-template-columns: 525px 634px;
+  justify-content: space-between;
+  align-items: start;
+  min-height: 344px;
+  padding: 36px 1px 0 0;
+}
+
+.aboutCopy {
+  padding-top: 10px;
 }
 
 .aboutCopy .h2Sm {
-  margin: 14px 0 18px;
+  margin-top: 8px;
+  line-height: 27px;
+}
+
+.aboutCopy .bodyPurple {
+  margin-top: 15px;
+  line-height: 20px;
 }
 
 .aboutTag {
-  margin-top: 22px;
+  margin-top: 64px;
   font-family: var(--font-heading);
   font-size: 16px;
   font-weight: 700;
+  line-height: 27px;
   color: var(--purple-900);
 }
 
 .programGrid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
-  margin-bottom: 20px;
+  grid-template-columns: repeat(3, 198px);
+  justify-content: space-between;
 }
 
 .programCard {
+  /* Design height is 204px; let it grow so two-line titles/subtitles are never clipped. */
+  min-height: 204px;
   overflow: hidden;
   border-radius: 14px;
   background: #ffffff;
-  box-shadow: var(--shadow-card);
+  box-shadow: 0 4px 12px rgba(67, 32, 91, 0.08);
 }
 
 .programThumb {
-  aspect-ratio: 198 / 144;
+  height: 144px;
   overflow: hidden;
 }
 
@@ -379,15 +433,14 @@
 .programMeta {
   display: flex;
   align-items: flex-start;
-  gap: 8px;
-  padding: 10px 12px 14px;
+  gap: 6px;
+  padding: 6px 10px 10px;
 }
 
 .programDot {
   flex-shrink: 0;
   width: 20px;
   height: 20px;
-  margin-top: 1px;
   border-radius: 50%;
 }
 
@@ -395,16 +448,22 @@
   font-family: var(--font-heading);
   font-size: 12px;
   font-weight: 700;
-  line-height: 1.2;
+  line-height: 14px;
   color: var(--purple-900);
 }
 
 .programSub {
-  margin-top: 3px;
+  margin-top: 2px;
   font-family: var(--font-heading);
   font-size: 10px;
-  line-height: 1.3;
+  line-height: 13px;
   color: var(--purple-900);
+}
+
+.aboutRight > .bodyPurple {
+  margin-top: 23px;
+  padding-left: 4px;
+  line-height: 20px;
 }
 
 .dot_pink {
@@ -417,19 +476,22 @@
   background: var(--blue);
 }
 
-/* ── 4. Why Franchise ─────────────────────────────────────────────────── */
+/* ── 4. Why Franchise (white card 1200×473 at x120) ─────────────────── */
 
 .whyCard {
-  padding: 26px;
+  min-height: 473px;
+  height: 473px;
+  padding: 29px 18px 29px 21px;
   border-radius: 29px;
   background: #ffffff;
-  box-shadow: var(--shadow-card);
+  box-shadow: 0 6px 24px rgba(67, 32, 91, 0.06);
 }
 
 .whyHead {
   position: relative;
+  height: 208px;
   overflow: hidden;
-  padding: 28px 36px;
+  padding: 15px 28px 0;
   border-radius: 25px;
   background: #f6f3f8;
 }
@@ -452,26 +514,32 @@
   max-width: 660px;
 }
 
+.whyHeadCopy .mark {
+  margin-bottom: 15px;
+}
+
 .whyHeadCopy .eyebrow {
-  margin-bottom: 10px;
+  line-height: 17px;
+}
+
+.whyHeadCopy .h2 {
+  margin-top: 10px;
+  line-height: 50px;
 }
 
 .whyGrid {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  margin-top: 22px;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  margin-top: 27px;
+  padding: 0 70px 0 28px;
 }
 
 .whyItem {
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  padding: 4px 22px;
-  border-left: 3px solid #9872cb;
-}
-
-.whyItem:first-child {
-  border-left: 3px solid #9872cb;
+  min-height: 174px;
+  padding: 15px 20px 0;
+  border-left: 2px solid #9872cb;
 }
 
 .whyIcon {
@@ -490,102 +558,136 @@
 }
 
 .whyTitle {
+  margin-top: 15px;
   font-family: var(--font-heading);
   font-size: 20px;
   font-weight: 700;
-  line-height: 1.26;
+  line-height: 25px;
   color: #121212;
 }
 
 .whyText {
+  margin-top: 0;
   font-family: var(--font-heading);
   font-size: 16px;
-  line-height: 1.26;
+  line-height: 20px;
   color: #121212;
 }
 
-/* ── 5. Vision / Support ──────────────────────────────────────────────── */
+/* ── 5. Vision / Support (band area 1237×616) ───────────────────────── */
 
 .visionCard {
-  padding: 28px;
-  border-radius: 29px;
-  background: #f6f3f8;
+  padding: 33px 0 0;
 }
 
 .visionTop {
   display: grid;
-  grid-template-columns: 1fr 1.1fr;
-  gap: 36px;
-  align-items: center;
+  grid-template-columns: 529px 598px;
+  justify-content: space-between;
+  align-items: start;
+  padding-left: 17px;
+  padding-right: 18px;
 }
 
 .visionImage {
-  border-radius: 16px;
+  height: 271px;
   overflow: hidden;
-  aspect-ratio: 529 / 271;
+  border-radius: 16px;
 }
 
 .visionImage img {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  display: block;
+}
+
+.visionCopy {
+  padding-top: 9px;
+}
+
+.visionCopy .mark {
+  margin-bottom: 14px;
 }
 
 .visionCopy .eyebrow {
-  margin-bottom: 10px;
+  line-height: 17px;
 }
 
 .visionCopy .h2 {
-  margin-bottom: 16px;
+  margin-top: 10px;
+  line-height: 50px;
 }
 
-.visionCopy .btnYellow {
-  margin-top: 24px;
+.visionCopy .bodyDark {
+  max-width: 525px;
+  margin-top: 11px;
+  line-height: 25px;
+}
+
+.visionPill {
+  display: inline-block;
+  height: 28px;
+  margin-top: 10px;
+  padding: 0 12px;
+  border-radius: 6px;
+  background: var(--yellow);
+  font-family: var(--font-heading);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 28px;
+  text-transform: capitalize;
+  color: var(--purple-900);
+  transition: box-shadow 0.2s var(--ease), transform 0.2s var(--ease);
+}
+
+.visionPill:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 18px -10px rgba(252, 182, 20, 0.9);
 }
 
 .supportGrid {
   display: grid;
-  grid-template-columns: repeat(8, 1fr);
+  grid-template-columns: repeat(8, minmax(0, 1fr));
   gap: 10px;
-  margin-top: 26px;
+  margin-top: 35px;
 }
 
 .supportCard {
   display: flex;
   flex-direction: column;
+  min-height: 240px;
   overflow: hidden;
   border-radius: 14px;
   background: #ffffff;
-  box-shadow: var(--shadow-card);
+  box-shadow: 0 4px 12px rgba(67, 32, 91, 0.08);
 }
 
 .supportHead {
   display: grid;
   place-items: center;
-  min-height: 96px;
-  padding: 10px 6px;
+  height: 96px;
+  padding: 0 4px;
 }
 
 .supportTitle {
   width: 100%;
   min-width: 0;
   font-family: var(--font-heading);
-  font-size: 18px;
+  font-size: 20px;
   font-weight: 700;
-  line-height: 1.2;
+  line-height: 25px;
   text-align: center;
   color: #ffffff;
   overflow-wrap: break-word;
-  hyphens: auto;
 }
 
 .supportDesc {
   flex: 1;
-  padding: 12px 10px 16px;
+  padding: 10px 6px 16px;
   font-family: var(--font-heading);
   font-size: 16px;
-  line-height: 1.26;
+  line-height: 20px;
   text-align: center;
   color: #121212;
 }
@@ -602,100 +704,148 @@
 
 /* ── 6. Investment Snapshot ───────────────────────────────────────────── */
 
+.page > section.investment {
+  margin-top: 87px;
+}
+
 .investment {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 48px;
-  align-items: center;
+  grid-template-columns: 580px 595px;
+  justify-content: space-between;
+  align-items: start;
+}
+
+.investCopy .mark {
+  margin-bottom: 15px;
 }
 
 .investCopy .eyebrow {
-  margin-bottom: 10px;
+  line-height: 17px;
 }
 
 .investCopy .h2 {
-  margin-bottom: 16px;
+  margin-top: 10px;
+  line-height: 50px;
+}
+
+.investCopy .bodyDark {
+  max-width: 525px;
+  margin-top: 15px;
+  line-height: 25px;
 }
 
 .investCopy .btnPurple {
-  margin-top: 26px;
+  min-height: 40px;
+  margin-top: 20px;
+  padding: 0 16px;
+}
+
+.investFacts {
+  padding-top: 31px;
 }
 
 .factLabel {
   font-size: 14px;
   font-weight: 700;
+  line-height: 17px;
+  text-transform: uppercase;
   color: var(--purple-500);
 }
 
 .factBig {
-  margin-top: 8px;
+  margin-top: 6px;
   font-family: var(--font-body);
   font-size: 40px;
   font-weight: 700;
+  line-height: 48px;
   color: #121212;
 }
 
 .factMed {
-  margin-top: 6px;
+  margin-top: 10px;
   font-family: var(--font-body);
   font-size: 24px;
   font-weight: 600;
+  line-height: 29px;
   color: #121212;
 }
 
 .factDivider {
   display: block;
+  width: calc(100% + 11px);
   height: 1px;
-  margin: 24px 0;
+  margin: 21px 0 19px -30px;
   background: #9872cb;
 }
 
 .factRow {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 24px;
-  margin-bottom: 20px;
+  grid-template-columns: 358px 1fr;
+  margin-bottom: 30px;
+}
+
+.investFacts .sourceLg {
+  line-height: 18px;
 }
 
 /* ── 7. Who can partner + form ────────────────────────────────────────── */
 
 .partner {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 56px;
+  grid-template-columns: 649px 554px;
+  justify-content: space-between;
   align-items: start;
+  padding-left: calc(var(--gutter) + 10px);
+  padding-right: calc(var(--gutter) + 10px);
   scroll-margin-top: 100px;
 }
 
 .page > section.partner {
-  margin-top: 72px;
+  margin-top: 59px;
+}
+
+.partnerCopy {
+  padding-top: 49px;
+}
+
+.partnerCopy .mark {
+  margin-bottom: 15px;
+}
+
+.partnerCopy .eyebrow {
+  line-height: 17px;
 }
 
 .partnerCopy .h2 {
-  margin: 14px 0 22px;
+  margin-top: 11px;
+  line-height: 50px;
 }
 
 .partnerIntro {
+  margin-top: 31px;
   font-family: var(--font-heading);
   font-size: 16px;
+  line-height: 20px;
   color: #121212;
 }
 
 .audience {
-  list-style: none;
-  margin: 16px 0 0;
-  padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 15px;
+  margin: 17px 0 0;
+  padding: 0 0 0 12px;
+  list-style: none;
 }
 
 .audience li {
   display: flex;
   align-items: flex-start;
-  gap: 14px;
+  gap: 32px;
+  max-width: 419px;
+  min-height: 48px;
   font-size: 20px;
-  line-height: 1.25;
+  line-height: 24px;
   color: #121212;
 }
 
@@ -703,25 +853,31 @@
   flex-shrink: 0;
   width: 16px;
   height: 16px;
-  margin-top: 5px;
+  margin-top: 16px;
   border-radius: 50%;
 }
 
 .partnerDivider {
   display: block;
+  width: 600px;
+  max-width: 100%;
   height: 1px;
-  margin: 28px 0;
+  margin: 36px 0 39px;
   background: #9872cb;
 }
 
 .partnerFacts {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 24px;
+  grid-template-columns: 281px 1fr;
 }
 
 .partnerFacts .eyebrow {
-  margin-bottom: 6px;
+  margin-bottom: 10px;
+  line-height: 17px;
+}
+
+.partnerFacts .factMed {
+  margin-top: 0;
 }
 
 /* ── 8. City CTA banner ───────────────────────────────────────────────── */
@@ -744,41 +900,50 @@
   pointer-events: none;
 }
 
+.page > section.cityCta {
+  margin-top: 29px;
+}
+
 .cityInner {
   position: relative;
   z-index: 1;
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  align-items: center;
+  grid-template-columns: 649px 1fr;
+  align-items: start;
   gap: 32px;
-  padding-top: 70px;
-  padding-bottom: 70px;
+  min-height: 503px;
+  padding-top: 47px;
+  padding-bottom: 47px;
 }
 
 .cityCopy {
   position: relative;
   z-index: 1;
-  max-width: 560px;
+  max-width: 649px;
 }
 
 .cityTitle {
-  margin: 12px 0 16px;
+  margin: 20px 0 19px;
   font-family: var(--font-heading);
   font-size: 50px;
   font-weight: 700;
-  line-height: 1.1;
+  line-height: 50px;
+  text-transform: capitalize;
   color: #ffffff;
 }
 
 .cityText {
+  max-width: 569px;
   font-family: var(--font-body);
   font-size: 20px;
-  line-height: 1.21;
+  line-height: 24px;
   color: #ffffff;
 }
 
 .cityCopy .btnWhite {
-  margin-top: 26px;
+  min-height: 40px;
+  margin-top: 38px;
+  padding: 0 16px;
 }
 
 .cityMap {
@@ -791,7 +956,28 @@
   pointer-events: none;
 }
 
+.cityMap img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Overlay sharing the map image's box; the patch polygon sits just left of it. */
+.cityMapPatch {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
 /* ── Responsive ───────────────────────────────────────────────────────── */
+
+@media (max-width: 1199px) {
+  .whyCard {
+    height: auto;
+  }
+}
 
 @media (max-width: 1100px) {
   .h2,
@@ -805,6 +991,18 @@
 
   .oppGrid {
     grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .oppRight {
+    padding-top: 0;
+  }
+
+  .highlight {
+    height: auto;
+    white-space: normal;
+    line-height: 1.4;
+    padding: 4px 8px;
   }
 
   .statsGrid,
@@ -842,11 +1040,59 @@
     gap: 36px;
   }
 
+  .partner {
+    padding-left: var(--gutter);
+    padding-right: var(--gutter);
+  }
+
+  .factDivider {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .cityInner {
+    grid-template-columns: 1fr 1fr;
+  }
+
 }
 
 @media (max-width: 767px) {
-  .page > section {
+  .page > section,
+  .page > section.opportunity,
+  .page > section.investment,
+  .page > section.partner {
     margin-top: 56px;
+  }
+
+  .oppCopy .h2,
+  .whyHeadCopy .h2,
+  .visionCopy .h2,
+  .investCopy .h2,
+  .partnerCopy .h2,
+  .cityTitle {
+    line-height: 1.12;
+  }
+
+  .whyHead {
+    height: auto;
+    padding-bottom: 24px;
+  }
+
+  .cityInner {
+    grid-template-columns: 1fr;
+    min-height: 0;
+  }
+
+  .audience li {
+    max-width: none;
+  }
+
+  .whyItem {
+    min-height: 0;
+  }
+
+  .whyTitle {
+    margin-top: 10px;
   }
 
   .h2,
