@@ -11,7 +11,7 @@ const fashionProfessionalCertificate: CoursePageContent = {
   streamHref: "/fashion-design",
   name: "Professional Certificate in Apparel Design",
   metaDescription:
-    "A 3-month, 180-hour professional certificate in apparel design at Naturals ADFT: fashion illustration, textiles, pattern making and garment construction for beginners.",
+    "A 3-month, 122-hour professional certificate in apparel design at Naturals ADFT: fashion illustration, textiles, pattern making and garment construction for beginners.",
 
   hero: {
     title: "Professional Certificate in Apparel Design",
@@ -26,7 +26,7 @@ const fashionProfessionalCertificate: CoursePageContent = {
     gaps: { tagline: 8, description: 6, cta: 18 },
   },
 
-  stats: courseStats("180", "3", "Months", "Hybrid Learning"),
+  stats: courseStats("122", "3", "Months", "Hybrid Learning"),
 
   overview: {
     image: { src: `${img}/overview-original.webp`, alt: "Apparel design student at work in the studio", width: 4096, height: 2731, frame: { width: 606, height: 545 } },
@@ -147,7 +147,7 @@ const fashionProfessionalCertificate: CoursePageContent = {
   faqs: [
     {
       question: "What is the duration of the programme?",
-      answer: "The Professional Certificate runs for 3 months and includes 180 learning hours.",
+      answer: "The Professional Certificate runs for 3 months and includes 122 learning hours: 85% practical and 15% theory.",
     },
     {
       question: "Is this programme suitable for beginners?",

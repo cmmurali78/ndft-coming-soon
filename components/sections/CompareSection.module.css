@@ -50,6 +50,17 @@
   font-weight: 600;
 }
 
+/* The label column is the same colour as the frame, so outline it (from "Level" down) in the
+   row-divider colour to close the table on the left. */
+.table tbody th {
+  border-left: 1px solid color-mix(in srgb, var(--table-strong) 55%, #ffffff);
+}
+
+.table tbody tr:last-child th {
+  border-bottom: 1px solid color-mix(in srgb, var(--table-strong) 55%, #ffffff);
+  border-bottom-left-radius: 12px;
+}
+
 /* Header row */
 .table thead th {
   height: 94px;
@@ -100,6 +111,14 @@
   color: #000000;
 }
 
+/* "✓ Introductory": tick and qualifier side by side. */
+.checkLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
 .dash {
   color: #000000;
 }
@@ -145,5 +164,52 @@
 
   .cta {
     gap: 16px;
+  }
+
+  /* Up to three programmes: shrink the table to the screen so the frame closes on the right. */
+  .fit .table {
+    --label-w: 96px;
+    min-width: 0;
+    font-size: 11px;
+  }
+
+  .fit .table thead th {
+    height: auto;
+    padding: 10px 4px;
+    font-size: 11px;
+  }
+
+  .fit .table th,
+  .fit .table td {
+    padding-inline: 4px;
+  }
+
+  .fit .table tbody th {
+    padding-left: 6px;
+  }
+
+  .fit .table tbody tr > * {
+    height: auto;
+    padding-block: 8px;
+  }
+
+  .fit .checkLabel {
+    gap: 3px;
+  }
+
+  .fit .checkLabel span {
+    font-size: 10px;
+  }
+
+  /* More programmes: keep horizontal scrolling, pin the label column and fade the right edge. */
+  .wide {
+    mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
+  }
+
+  .wide .corner,
+  .wide .table tbody th {
+    position: sticky;
+    left: 0;
+    z-index: 1;
   }
 }

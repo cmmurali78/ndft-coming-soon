@@ -9,7 +9,7 @@ const fashionAdvanced: CoursePageContent = {
   streamHref: "/fashion-design",
   name: "Advanced Diploma in Fashion & Costume Design with AI",
   metaDescription:
-    "A 1-year, 480-hour advanced diploma in fashion and costume design with AI-integrated, studio-driven learning at Naturals ADFT.",
+    "A 1-year, 452-hour advanced diploma in fashion and costume design with AI-integrated, studio-driven learning at Naturals ADFT.",
 
   hero: {
     title: "Advanced Diploma in Fashion & Costume Design",
@@ -23,7 +23,7 @@ const fashionAdvanced: CoursePageContent = {
   },
 
   stats: [
-    { icon: "/icons/courses/stat-hours.svg", size: [48, 48], label: "Learning Hours", value: "480" },
+    { icon: "/icons/courses/stat-hours.svg", size: [48, 48], label: "Learning Hours", value: "452" },
     { icon: "/icons/courses/stat-duration.svg", size: [48, 48], label: "Duration", value: "1", unit: "Year" },
     { icon: "/icons/courses/stat-ai.svg", size: [57, 57], value: "AI-Integrated Learning", text: true },
   ],
@@ -163,7 +163,7 @@ const fashionAdvanced: CoursePageContent = {
   faqs: [
     {
       question: "What is the duration of the programme?",
-      answer: "The Advanced Diploma runs for 1 year and includes 480 learning hours.",
+      answer: "The Advanced Diploma runs for 1 year and includes 452 learning hours: 80% practical and 20% theory.",
     },
     {
       question: "Do I need prior fashion design experience?",

@@ -11,7 +11,7 @@ const fashionProfessionalDiploma: CoursePageContent = {
   streamHref: "/fashion-design",
   name: "Professional Diploma in Fashion Design",
   metaDescription:
-    "A 6-month, 360-hour professional diploma in fashion design at Naturals ADFT: design principles, textiles, illustration, pattern making and garment construction through hands-on studio learning.",
+    "A 6-month, 244-hour professional diploma in fashion design at Naturals ADFT: design principles, textiles, illustration, pattern making and garment construction through hands-on studio learning.",
 
   hero: {
     title: "Professional Diploma in",
@@ -25,7 +25,7 @@ const fashionProfessionalDiploma: CoursePageContent = {
     gaps: { tagline: 24, description: 10, cta: 46 },
   },
 
-  stats: courseStats("360", "6", "Months", "Hybrid Learning"),
+  stats: courseStats("244", "6", "Months", "Hybrid Learning"),
 
   overview: {
     image: { src: `${img}/overview-original.webp`, alt: "Designer pinning fabric on a dress form", width: 4096, height: 2731, frame: { width: 606, height: 545 } },
@@ -155,7 +155,7 @@ const fashionProfessionalDiploma: CoursePageContent = {
   faqs: [
     {
       question: "What is the duration of the programme?",
-      answer: "The Professional Diploma runs for 6 months and includes 360 learning hours.",
+      answer: "The Professional Diploma runs for 6 months and includes 244 learning hours: 75% practical and 25% theory.",
     },
     {
       question: "Is prior fashion design experience required?",
