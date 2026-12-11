@@ -7,6 +7,7 @@ export const metadata: Metadata = {
   title: "About Us | Naturals ADFT",
   description:
     "Naturals ADFT — Academy of Design, Fashion & Technology — is redefining the way creative minds learn through studio-based learning and technology-enabled skills.",
+  alternates: { canonical: "/about" },
 };
 
 const Mark = ({ className }: { className?: string }) => (

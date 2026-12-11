@@ -6,6 +6,7 @@ export const metadata: Metadata = {
   title: "Digital Design & Creative Media | Naturals ADFT",
   description:
     "Graphic, UI, content creation and motion design programs built around real creative workflows at Naturals ADFT.",
+  alternates: { canonical: "/digital-design" },
 };
 
 export default function DigitalDesign() {

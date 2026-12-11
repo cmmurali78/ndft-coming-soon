@@ -8,6 +8,7 @@ export const metadata: Metadata = {
   title: "Franchise Opportunity | Naturals ADFT",
   description:
     "Turn creative passion into a business. Partner with Naturals ADFT — Academy of Design, Fashion & Technology — and bring a proven creative education franchise to your city.",
+  alternates: { canonical: "/franchise" },
 };
 
 const Mark = () => (

@@ -1,9 +1,11 @@
 import type { CoursePageContent } from "@/lib/types";
+import clo3dCertificate from "./clo-3d-certificate";
 import digitalAdvancedDiploma from "./digital-advanced-diploma";
 import digitalGraphicDesign from "./digital-graphic-design";
 import digitalUiDesign from "./digital-ui-design";
 import digitalVfxMotion from "./digital-vfx-motion";
 import fashionAdvanced from "./fashion-advanced";
+import fashionIllustrationCertificate from "./fashion-illustration-certificate";
 import fashionProfessionalCertificate from "./fashion-professional-certificate";
 import fashionProfessionalDiploma from "./fashion-professional-diploma";
 import interiorAdvancedDiploma from "./interior-advanced-diploma";
@@ -14,6 +16,8 @@ export const courses: CoursePageContent[] = [
   fashionAdvanced,
   fashionProfessionalDiploma,
   fashionProfessionalCertificate,
+  fashionIllustrationCertificate,
+  clo3dCertificate,
   interiorAdvancedDiploma,
   interiorProfessionalDiploma,
   digitalAdvancedDiploma,

@@ -447,21 +447,12 @@ img {
   display: inline-flex;
   align-items: center;
   height: 100%;
-  padding-left: 12px;
+  padding: 0 16px;
   color: inherit;
 }
 
 .nav-pill__toggle {
-  display: grid;
-  place-items: center;
-  width: 30px;
-  height: 100%;
-  padding: 0 10px 0 6px;
-  border: 0;
-  border-radius: 0 999px 999px 0;
-  background: transparent;
-  color: inherit;
-  cursor: pointer;
+  display: none;
 }
 
 .nav-pill__toggle svg {

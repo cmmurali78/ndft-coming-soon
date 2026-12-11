@@ -1,11 +1,18 @@
 import type { CourseHybrid, CourseHybridCard, CourseStat } from "@/lib/types";
 
 /** Stat icons are the same white glyphs on every course. */
-export function courseStats(hours: string, duration: string, unit: string, highlight: string, textWidth?: number): CourseStat[] {
+export function courseStats(
+  hours: string,
+  duration: string,
+  unit: string,
+  highlight: string,
+  textWidth?: number,
+  highlightIcon = "/icons/courses/stat-ai.svg",
+): CourseStat[] {
   return [
     { icon: "/icons/courses/stat-hours.svg", size: [48, 48], label: "Learning Hours", value: hours },
     { icon: "/icons/courses/stat-duration.svg", size: [48, 48], label: "Duration", value: duration, unit },
-    { icon: "/icons/courses/stat-ai.svg", size: [57, 57], value: highlight, text: true, textWidth },
+    { icon: highlightIcon, size: [57, 57], value: highlight, text: true, textWidth },
   ];
 }
 

@@ -1,14 +1,22 @@
 "use client";
 
 import { useState } from "react";
-import { indiaDistricts, indianStates } from "@/lib/data/indiaDistricts";
 import { submitCourseEnquiry } from "@/lib/enquiries";
 import styles from "./EnrolForm.module.css";
 
 const profileOptions = ["Student", "Graduate", "Working Professional", "Career Switcher", "Entrepreneur"];
 
-/** ADFT centres — add new centres here. Independent of the student's own state/district. */
-const centreOptions = ["Adyar, Chennai", "Basaveshwara Nagar, Bangalore"];
+/** States where ADFT has centres. */
+const stateOptions = ["Tamil Nadu", "Karnataka"];
+
+/** Cities per state. */
+const citiesByState: Record<string, string[]> = {
+  "Tamil Nadu": ["Chennai", "Tiruppur"],
+  "Karnataka": ["Bengaluru"],
+};
+
+/** ADFT centres — add new centres here. */
+const centreOptions = ["Adyar, Chennai", "Basaveshwara Nagar, Bengaluru", "Tiruppur"];
 
 type Status = "idle" | "sending" | "sent" | "error";
 
@@ -49,15 +57,14 @@ function Select({
   );
 }
 
-export default function EnrolForm({ stream }: { stream: string }) {
+export default function EnrolForm({ stream, showLead = true }: { stream: string; showLead?: boolean }) {
   const [status, setStatus] = useState<Status>("idle");
   const [state, setState] = useState("");
-  const [district, setDistrict] = useState("");
+  const [city, setCity] = useState("");
 
-  // District options follow the chosen state; changing state clears the district.
   const selectState = (value: string) => {
     setState(value);
-    setDistrict("");
+    setCity("");
   };
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
@@ -71,9 +78,11 @@ export default function EnrolForm({ stream }: { stream: string }) {
   return (
     <div className={styles.card} id="enrol">
       <h3 className={styles.title}>Enrol Now</h3>
-      <p className={styles.lead}>
-        Let&rsquo;s align our constellations! Reach out and let the magic of collaboration illuminate our skies.
-      </p>
+      {showLead && (
+        <p className={styles.lead}>
+          Get in touch with us to learn more and take the next step in your creative learning journey!
+        </p>
+      )}
 
       {status === "sent" ? (
         <div className={styles.success} role="status">
@@ -84,12 +93,12 @@ export default function EnrolForm({ stream }: { stream: string }) {
           <input type="hidden" name="stream" value={stream} />
           <div className={styles.row}>
             <label className={styles.field}>
-              <span className="visually-hidden">Last Name</span>
-              <input name="lastName" placeholder="Last Name" autoComplete="family-name" required />
-            </label>
-            <label className={styles.field}>
               <span className="visually-hidden">First Name</span>
               <input name="firstName" placeholder="First Name" autoComplete="given-name" required />
+            </label>
+            <label className={styles.field}>
+              <span className="visually-hidden">Last Name</span>
+              <input name="lastName" placeholder="Last Name" autoComplete="family-name" required />
             </label>
           </div>
           <label className={styles.field}>
@@ -101,20 +110,16 @@ export default function EnrolForm({ stream }: { stream: string }) {
             <input name="phone" type="tel" placeholder="Phone Number" autoComplete="tel" pattern="[0-9+ ]{7,16}" title="Digits, spaces and + only" required />
           </label>
           <Select name="profile" label="Profile" options={profileOptions} />
-          <Select name="state" label="State" value={state} options={indianStates} onChange={selectState} />
+          <Select name="state" label="State" value={state} options={stateOptions} onChange={selectState} />
           <Select
-            name="district"
-            label={state ? "District" : "District (choose a state first)"}
-            value={district}
-            options={state ? indiaDistricts[state] : []}
-            onChange={setDistrict}
+            name="city"
+            label={state ? "City" : "City (choose a state first)"}
+            value={city}
+            options={state ? citiesByState[state] ?? [] : []}
+            onChange={setCity}
             disabled={!state}
           />
           <Select name="centre" label="Centre" options={centreOptions} />
-          <label className={styles.checkbox}>
-            <input type="checkbox" name="referred" />
-            <span>Were you referred by someone?</span>
-          </label>
           {status === "error" && (
             <p className={styles.error} role="alert">
               Sorry, something went wrong sending your details. Please try again in a moment.

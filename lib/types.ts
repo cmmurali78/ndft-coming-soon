@@ -17,6 +17,8 @@ export interface ImageAsset {
   crop?: [number, number, number, number];
   /** Mirror horizontally (Figma layer flipped). */
   flipX?: boolean;
+  /** Skip Next.js image optimization (needed for transparent RGBA cut-outs). */
+  unoptimized?: boolean;
 }
 
 /* ---------- Hero ---------- */
@@ -322,6 +324,8 @@ export interface CoursePageContent {
     descriptionWidth?: number;
     /** Gaps above the tagline (24), description (10) and button (10) in px. */
     gaps?: { tagline?: number; description?: number; cta?: number };
+    /** Override the hero CSS background (--hero-base + --hero-stops) with a flat colour. */
+    heroBg?: string;
   };
   stats: CourseStat[];
   overview: {
@@ -331,7 +335,8 @@ export interface CoursePageContent {
     paragraphGap?: number;
   };
   learn: CourseLearn;
-  hybrid: CourseHybrid;
+  /** Omit for courses with no AI/hybrid learning section. */
+  hybrid?: CourseHybrid;
   handsOn: CourseHandsOn;
   /** Extra two-column blocks between hands-on and portfolio (e.g. Industry Connect). */
   features?: CourseFeature[];

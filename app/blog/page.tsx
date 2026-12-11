@@ -7,6 +7,7 @@ export const metadata: Metadata = {
   title: "Blog | Naturals ADFT",
   description:
     "Insights, stories and updates from Naturals ADFT — Academy of Design, Fashion & Technology. Design thinking, creative careers, and what's next in fashion, interiors and digital media.",
+  alternates: { canonical: "/blog" },
 };
 
 export default async function BlogPage() {

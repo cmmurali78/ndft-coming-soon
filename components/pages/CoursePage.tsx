@@ -444,7 +444,7 @@ export default function CoursePage({ content }: { content: CoursePageContent }) 
       </section>
 
       <Learn learn={learn} />
-      <Hybrid hybrid={hybrid} />
+      {hybrid && <Hybrid hybrid={hybrid} />}
       <HandsOn handsOn={handsOn} />
       {features?.map((feature) => (
         <Feature key={feature.title} feature={feature} />

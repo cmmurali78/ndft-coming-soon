@@ -55,7 +55,12 @@ function StreamNavItem({
 
   const menuId = `nav-menu-${link.color}`;
   return (
-    <div className={`nav-item nav-pill--${link.color}${open ? " is-open" : ""}`} data-nav-item>
+    <div
+      className={`nav-item nav-pill--${link.color}${open ? " is-open" : ""}`}
+      data-nav-item
+      onMouseEnter={onToggle}
+      onMouseLeave={onClose}
+    >
       <div className={`nav-pill nav-pill--split nav-pill--${link.color}${active ? " is-active" : ""}`}>
         <Link href={link.href} className="nav-pill__link" aria-current={active ? "page" : undefined} onClick={onClose}>
           {link.label}
@@ -172,7 +177,7 @@ export default function Header() {
                 link={link}
                 active={isInStream(pathname, link.href)}
                 open={openStream === link.href}
-                onToggle={() => setOpenStream((current) => (current === link.href ? null : link.href))}
+                onToggle={() => setOpenStream(link.href)}
                 onClose={closeStream}
               />
             ))}

@@ -7,6 +7,7 @@ export const metadata: Metadata = {
   title: "Contact Us | Naturals ADFT",
   description:
     "Get in touch with Naturals ADFT. Reach out for admissions, franchise opportunities, or any general enquiry.",
+  alternates: { canonical: "/contact" },
 };
 
 const contactDetails = [
