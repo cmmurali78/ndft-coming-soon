@@ -326,6 +326,8 @@ export interface CoursePageContent {
     gaps?: { tagline?: number; description?: number; cta?: number };
     /** Override the hero CSS background (--hero-base + --hero-stops) with a flat colour. */
     heroBg?: string;
+    /** CSS object-position for the hero image (default "center"). */
+    imageObjectPosition?: string;
   };
   stats: CourseStat[];
   overview: {

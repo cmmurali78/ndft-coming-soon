@@ -88,15 +88,16 @@ const clo3dCertificate: CoursePageContent = {
     "A 3-month, 122-hour professional certificate in CLO 3D at Naturals ADFT: digital patternmaking, 3D garment construction, fabric simulation, virtual fitting and digital fashion portfolio development.",
 
   hero: {
-    title: "Professional Certificate in CLO 3D",
+    title: "Professional\nCertificate in CLO 3D",
     description:
       "Transform Your Fashion Designs into Realistic 3D Creations!",
     image: { src: `${img}/hero-original.webp`, alt: "Fashion model in a teal 3D dress with CLO 3D software on screen and a sketchbook", width: 1600, height: 901 },
-    imageBox: { left: 440, top: 0, width: 1000, height: 563 },
+    imageBox: { left: 0, top: -30, width: 1440, height: 619 },
     height: 471,
     heroBg: "#e99bce",
-    contentTop: 50,
-    titleWidth: 560,
+    imageObjectPosition: "center top",
+    contentTop: 110,
+    titleWidth: 760,
     descriptionWidth: 545,
     gaps: { description: 10, cta: 20 },
   },

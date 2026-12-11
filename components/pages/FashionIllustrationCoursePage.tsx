@@ -142,7 +142,7 @@ export default function FashionIllustrationCoursePage({ content }: { content: Co
             alt={hero.image.alt}
             width={hero.image.width}
             height={hero.image.height}
-            style={{ width: "100%", height: "100%", objectFit: "cover" }}
+            style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: hero.imageObjectPosition ?? "center" }}
             unoptimized
             priority
           />
@@ -317,7 +317,7 @@ export default function FashionIllustrationCoursePage({ content }: { content: Co
       </section>
 
       {/* â”€â”€ Who Should Enrol + Form â”€â”€ */}
-      <section className={`container ${base.audience}`}>
+      <section className={`container ${base.audience}`} style={{ "--list-gap": "16px" } as React.CSSProperties}>
         <div>
           <Mark />
           <h2 className={base.display}>{audience.title}</h2>
