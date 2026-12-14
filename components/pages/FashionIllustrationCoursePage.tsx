@@ -1,4 +1,4 @@
-﻿import Image from "next/image";
+import Image from "next/image";
 import type { CSSProperties } from "react";
 import EnrolForm from "@/components/sections/EnrolForm";
 import {
@@ -6,6 +6,8 @@ import {
   fashionIllustrationSkills,
 } from "@/lib/content/courses/fashion-illustration-certificate";
 import { clo3dHandsOnBullets, clo3dSkills } from "@/lib/content/courses/clo-3d-certificate";
+import { fashionPortfolioSkills } from "@/lib/content/courses/fashion-portfolio-design";
+import { textileEmbellishmentsHandsOnBullets, textileEmbellishmentsSkills } from "@/lib/content/courses/textile-embellishments-embroidery";
 import type { CoursePageContent, CourseStat, ImageAsset, RichText } from "@/lib/types";
 import base from "./CoursePage.module.css";
 import styles from "./FashionIllustrationCoursePage.module.css";
@@ -106,8 +108,10 @@ export default function FashionIllustrationCoursePage({ content }: { content: Co
   const { hero, stats, overview, learn, handsOn, portfolio, careers, audience, why, faqs } = content;
 
   const isClo3d = content.slug === "professional-certificate-clo-3d";
-  const skills = isClo3d ? clo3dSkills : fashionIllustrationSkills;
-  const handsOnBullets = isClo3d ? clo3dHandsOnBullets : fashionIllustrationHandsOnBullets;
+  const isTextile = content.slug === "certificate-textile-embellishments-creative-embroidery";
+  const isPortfolio = content.slug === "certificate-fashion-portfolio-design";
+  const skills = isClo3d ? clo3dSkills : isTextile ? textileEmbellishmentsSkills : isPortfolio ? fashionPortfolioSkills : fashionIllustrationSkills;
+  const handsOnBullets = isClo3d ? clo3dHandsOnBullets : isTextile ? textileEmbellishmentsHandsOnBullets : fashionIllustrationHandsOnBullets;
   const box = hero.imageBox;
   const heroHeight = hero.height ?? 437;
 
@@ -116,6 +120,11 @@ export default function FashionIllustrationCoursePage({ content }: { content: Co
     // Figma: hero frame bottom at y=557, stats top at y=523 â†’ stats overlaps hero by 34px.
     "stats-overlap": px(34),
     "list-gap": px(content.listGap),
+    "why-list-gap": isPortfolio ? "0px" : undefined,
+    "list-text-w": isPortfolio ? "460px" : undefined,
+    "gap-overview": isTextile ? "30px" : undefined,
+    "why-text-w": isTextile ? "600px" : undefined,
+    "why-w": isTextile ? "360px" : undefined,
   });
 
   const handsOnAsFeature = handsOn.kind === "feature" ? handsOn : null;
@@ -209,32 +218,26 @@ export default function FashionIllustrationCoursePage({ content }: { content: Co
           )}
         </div>
         <div className={styles.skillsGrid}>
-          <div className={styles.skillsRow}>
-            {skills.slice(0, 4).map((skill) => (
-              <div key={skill.title} className={styles.skillBigCard}>
-                <Image src={skill.icon} alt="" width={42} height={42} className={styles.skillBigIcon} />
-                <h3 className={styles.skillBigTitle}>{skill.title}</h3>
-                <ul className={styles.skillBigList}>
-                  {skill.items.map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
-          <div className={styles.skillsRow}>
-            {skills.slice(4, 7).map((skill) => (
-              <div key={skill.title} className={styles.skillBigCard}>
-                <Image src={skill.icon} alt="" width={42} height={42} className={styles.skillBigIcon} />
-                <h3 className={styles.skillBigTitle}>{skill.title}</h3>
-                <ul className={styles.skillBigList}>
-                  {skill.items.map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
+          {Array.from({ length: Math.ceil(skills.length / 4) }, (_, i) => skills.slice(i * 4, i * 4 + 4)).map((row, ri) => (
+            <div key={ri} className={styles.skillsRow}>
+              {row.map((skill, si) => {
+                const cardIndex = ri * 4 + si + 1;
+                return (
+                <div key={skill.title} className={styles.skillBigCard}>
+                  {isTextile
+                    ? <span className={styles.skillBadge}>{cardIndex}</span>
+                    : !isPortfolio && <Image src={skill.icon} alt="" width={42} height={42} className={styles.skillBigIcon} />}
+                  <h3 className={styles.skillBigTitle}>{skill.title}</h3>
+                  <ul className={`${styles.skillBigList} ${isPortfolio ? styles.skillBigListNoBullet : ""}`}>
+                    {skill.items.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                </div>
+                );
+              })}
+            </div>
+          ))}
         </div>
       </section>
 
@@ -263,8 +266,8 @@ export default function FashionIllustrationCoursePage({ content }: { content: Co
       )}
 
       {/* â”€â”€ Hands-on Learning + Portfolio (image left, two text blocks right) â”€â”€ */}
-      <section className={`container ${styles.handsOnBlock}`}>
-        <Photo image={portfolio.image} className={styles.handsOnImage} />
+      {portfolio && <section className={`container ${styles.handsOnBlock}`}>
+        <Photo image={portfolio.image!} className={styles.handsOnImage} />
         <div className={styles.handsOnText}>
           <Mark />
           {portfolio.eyebrow && (
@@ -289,7 +292,7 @@ export default function FashionIllustrationCoursePage({ content }: { content: Co
             </div>
           )}
         </div>
-      </section>
+      </section>}
 
       {/* â”€â”€ Career Opportunities (light bg, lavender pills, faint bubbles) â”€â”€ */}
       <section className={styles.careerSection}>
@@ -323,6 +326,7 @@ export default function FashionIllustrationCoursePage({ content }: { content: Co
           <h2 className={base.display}>{audience.title}</h2>
           {audience.subtitle && <p className={base.lead}>{audience.subtitle}</p>}
           <DotList items={audience.items} className={base.audienceList} />
+          {audience.note && <p style={{ marginTop: 16, paddingLeft: "43px", fontWeight: 700, fontSize: 20 }}>{audience.note}</p>}
         </div>
         <EnrolForm stream={content.name} showLead={false} />
       </section>
@@ -330,7 +334,7 @@ export default function FashionIllustrationCoursePage({ content }: { content: Co
       {/* â”€â”€ Why Choose Naturals ADFT â”€â”€ */}
       <section
         className={`container ${base.why}`}
-        style={vars({ "why-w": px(why.imageWidth), "why-gap": px(why.gap), "why-indent": px(why.indent), "list-gap": px(20), "why-list-gap": px(48) })}
+        style={vars({ "why-w": px(why.imageWidth), "why-gap": px(why.gap), "why-indent": px(why.indent), "list-gap": px(20), "why-list-gap": px(isPortfolio ? 8 : 48) })}
       >
         <Photo image={why.image} className={base.whyImage} />
         <div className={base.whyText}>
@@ -361,6 +365,17 @@ export default function FashionIllustrationCoursePage({ content }: { content: Co
     </div>
   );
 }
+
+
+
+
+
+
+
+
+
+
+
 
 
 

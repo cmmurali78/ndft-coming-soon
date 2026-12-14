@@ -46,10 +46,9 @@ const interior: StreamPageContent = {
       {
         image: { src: "/images/interior/program-master.webp", alt: "Teal living room with mustard armchairs", width: 640, height: 936 },
         badge: "Most Comprehensive",
-        title: "Master Diploma in Interior & Spatial Design",
+        title: "Advanced Diploma in Interior & Spatial Design with AI",
         details: [
           { strong: "Duration:", text: "1 Year – 520 Hours" },
-          { strong: "Level:", text: "Master Diploma" },
           { strong: "80% Practical", text: "(416 Hours)" },
           { strong: "20% Theory", text: "(104 Hours)" },
         ],
@@ -60,7 +59,6 @@ const interior: StreamPageContent = {
         title: "Professional Diploma in Interior Design & Space Planning",
         details: [
           { strong: "Duration:", text: "6 Months – 260 Hours" },
-          { strong: "Level:", text: "Professional Diploma" },
           { strong: "70% Practical", text: "(182 Hours)" },
           { strong: "30% Theory", text: "(78 Hours)" },
         ],
@@ -78,7 +76,7 @@ const interior: StreamPageContent = {
       subtitleMaxWidth: 800,
     },
     narrow: true,
-    columns: ["Professional Diploma in Interior Design & Space Planning", "Master Diploma in Interior & Spatial Design"],
+    columns: ["Professional Diploma in Interior Design & Space Planning", "Advanced Diploma in Interior & Spatial Design with AI"],
     rows: [
       ["Duration", "6 Months", "1 Year — 520 Hours"],
       ["Practical Component", "High", "80% (416 Hours)"],

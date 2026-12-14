@@ -1,5 +1,7 @@
 import type { CoursePageContent } from "@/lib/types";
 import clo3dCertificate from "./clo-3d-certificate";
+import fashionPortfolioDesign from "./fashion-portfolio-design";
+import textileEmbellishmentsEmbroidery from "./textile-embellishments-embroidery";
 import digitalAdvancedDiploma from "./digital-advanced-diploma";
 import digitalGraphicDesign from "./digital-graphic-design";
 import digitalUiDesign from "./digital-ui-design";
@@ -18,6 +20,8 @@ export const courses: CoursePageContent[] = [
   fashionProfessionalCertificate,
   fashionIllustrationCertificate,
   clo3dCertificate,
+  fashionPortfolioDesign,
+  textileEmbellishmentsEmbroidery,
   interiorAdvancedDiploma,
   interiorProfessionalDiploma,
   digitalAdvancedDiploma,

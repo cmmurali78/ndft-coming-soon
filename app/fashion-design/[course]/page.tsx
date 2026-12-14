@@ -22,7 +22,9 @@ export default async function FashionCourse({ params }: { params: Promise<{ cour
   if (!course) notFound();
   if (
     course.slug === "certificate-fashion-illustration-creative-rendering" ||
-    course.slug === "professional-certificate-clo-3d"
+    course.slug === "professional-certificate-clo-3d" ||
+    course.slug === "certificate-fashion-portfolio-design" ||
+    course.slug === "certificate-textile-embellishments-creative-embroidery"
   ) {
     return <FashionIllustrationCoursePage content={course} />;
   }

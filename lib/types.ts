@@ -342,7 +342,7 @@ export interface CoursePageContent {
   handsOn: CourseHandsOn;
   /** Extra two-column blocks between hands-on and portfolio (e.g. Industry Connect). */
   features?: CourseFeature[];
-  portfolio: CourseFeature;
+  portfolio?: CourseFeature;
   careers: {
     eyebrow?: string;
     title: string;
@@ -354,6 +354,7 @@ export interface CoursePageContent {
     title: string;
     subtitle?: string;
     items: string[];
+    note?: string;
   };
   why: {
     title: string;

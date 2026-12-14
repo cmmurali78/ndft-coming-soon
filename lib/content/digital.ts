@@ -3,7 +3,6 @@ import { creativeAudience, differenceIcons } from "./shared";
 
 const certificateDetails: ProgramDetail[] = [
   { strong: "Duration:", text: "3 Months – 120 Hours" },
-  { strong: "Level:", text: "Professional Certificate" },
   { strong: "60% Practical", text: "(72 Hours)" },
   { strong: "40% Theory", text: "(48 Hours)" },
 ];
@@ -56,10 +55,9 @@ const digital: StreamPageContent = {
       {
         image: { src: "/images/digital/program-master.webp", alt: "Designer's desk with an iMac, markers and sketchbook", width: 640, height: 448 },
         badge: "Most Comprehensive",
-        title: "Master Diploma in Visual Design & Digital Media",
+        title: "Advanced Diploma in Visual Design & Digital Media with AI",
         details: [
           { strong: "Duration:", text: "1 Year - 480 Hours" },
-          { strong: "Level:", text: "Master Diploma" },
         ],
         disciplines: "Graphic Design, Web Design, UI Design, Content Creation, Motion Graphics & VFX",
       },
@@ -69,7 +67,6 @@ const digital: StreamPageContent = {
         title: "Professional Diploma in Graphic Design",
         details: [
           { strong: "Duration:", text: "6 Months – 240 Hours" },
-          { strong: "Level:", text: "Professional Diploma" },
           { strong: "60% Practical", text: "(144 Hours)" },
           { strong: "40% Theory", text: "(96 Hours)" },
         ],
@@ -112,7 +109,7 @@ const digital: StreamPageContent = {
       "Certificate in Content Creation",
       "Certificate in VFX & Motion Graphics",
       "Professional Diploma in Graphic & Web Design",
-      "Master Diploma in Visual Design & Digital Media",
+      "Advanced Diploma in Visual Design & Digital Media with AI",
     ],
     rows: [
       ["Duration", "Short Course", "Short Course", "Short Course", "6 Months", "1 Year"],

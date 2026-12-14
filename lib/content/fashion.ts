@@ -50,7 +50,6 @@ const fashion: StreamPageContent = {
         title: "Advanced Diploma in Fashion & Costume Design with AI",
         details: [
           { strong: "Duration:", text: "1 Year (452 Hours)" },
-          { strong: "Level:", text: "Master" },
           { strong: "80% Practical", text: "" },
           { strong: "20% Theory", text: "" },
         ],
@@ -63,7 +62,6 @@ const fashion: StreamPageContent = {
         title: "Professional Diploma in Fashion Design",
         details: [
           { strong: "Duration:", text: "6 Months (244 Hours)" },
-          { strong: "Level:", text: "Advanced" },
           { strong: "75% Practical", text: "" },
           { strong: "25% Theory", text: "" },
         ],
@@ -76,7 +74,6 @@ const fashion: StreamPageContent = {
         title: "Professional Certificate in Apparel Design",
         details: [
           { strong: "Duration:", text: "3 Months (122 Hours)" },
-          { strong: "Level:", text: "Professional Certificate" },
           { strong: "85% Practical", text: "" },
           { strong: "15% Theory", text: "" },
         ],

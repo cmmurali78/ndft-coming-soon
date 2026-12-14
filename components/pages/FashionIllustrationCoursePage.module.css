@@ -1,4 +1,4 @@
-﻿/* Fashion Illustration Certificate â€” layout overrides on top of CoursePage.module.css.
+/* Fashion Illustration Certificate â€” layout overrides on top of CoursePage.module.css.
    All specs sourced from Figma node 527:3693. */
 
 /* ---------- Hero: batch + offer lines in dark purple ---------- */
@@ -39,20 +39,24 @@
 
 /* ---------- Overview: text left, form right (no photo column) ---------- */
 
+.overviewMark {
+  margin-top: 80px;
+}
+
 .overviewGrid {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 598px;
   gap: 3px;
   align-items: start;
-  margin-top: 100px;
+  margin-top: 80px;
 }
 
 .overviewText {
-  padding-top: 50px;
+  padding-top: 0;
 }
 
 .overviewEyebrow {
-  margin-top: 20px;
+  margin-top: 12px;
   font-family: Inter, sans-serif;
   font-size: 14px;
   font-weight: 700;
@@ -134,18 +138,52 @@
 .skillBigList {
   max-width: 263px;
   margin: 0;
-  padding-left: 20px;
+  padding-left: 16px;
+  list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 2px;
   font-family: var(--font-heading);
-  font-size: 16px;
-  line-height: 20.16px;
+  font-size: 15px;
+  line-height: 20px;
   color: #43205B;
 }
 
 .skillBigList li {
-  list-style: disc;
+  list-style: none;
+  position: relative;
+  padding-left: 10px;
+}
+
+.skillBigList li::before {
+  content: "•";
+  position: absolute;
+  left: 0;
+  color: #D58BBB;
+}
+
+.skillBadge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background: #D58BBB;
+  color: #fff;
+  font-family: var(--font-heading);
+  font-size: 18px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.skillBigListNoBullet {
+  padding-left: 0;
+  list-style: none;
+}
+
+.skillBigListNoBullet li {
+  list-style: none;
 }
 
 /* ---------- "What Will You Be Able To Create?" â€” no panel, yellow circle only ---------- */
@@ -153,7 +191,7 @@
 .createSection {
   position: relative;
   margin-top: 60px;
-  height: 602px;
+  height: 680px;
   background: #F2EDF7;
   border-radius: 20px;
   overflow: hidden;
@@ -231,14 +269,17 @@
 }
 
 .createYellowCircle {
-  /* Inside .createImageWrap, behind the photo, so the photo's multiply blend reveals it.
-     Figma 527:3867: circle at x=594 within the panel; wrapper starts at x≈552, so +42px. */
+  /* Percentage-based so circle fills the right section at any viewport width.
+     width/padding-bottom: 115% of imageWrap width → always covers transparent cutout area.
+     Anchored top-right; overflow past left edge is hidden by createText z-index:3. */
   position: absolute;
   z-index: 0;
-  left: 42px;
-  top: 50px;
-  width: 440px;
-  height: 440px;
+  right: 0;
+  top: 0;
+  left: auto;
+  width: 90%;
+  height: 0;
+  padding-bottom: 90%;
   border-radius: 50%;
   background: #FCB614;
 }
@@ -351,7 +392,7 @@
   position: absolute;
   aspect-ratio: 1;
   border-radius: 50%;
-  background: #F2EDF7;
+  background: transparent;
 }
 
 .careerInner {
@@ -529,6 +570,20 @@
     width: min(100%, 320px);
   }
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
