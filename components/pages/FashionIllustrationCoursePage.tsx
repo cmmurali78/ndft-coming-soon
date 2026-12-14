@@ -169,7 +169,7 @@ export default function FashionIllustrationCoursePage({ content }: { content: Co
           <h1 className={base.heroTitle}>{hero.title}</h1>
           {hero.description && <p className={base.heroText}>{hero.description}</p>}
           <div className={styles.heroMeta}>
-            <span><strong>New Batch Starts:</strong> 21st December 2026</span>
+            <span><strong>New Batch Starts:</strong> {isClo3d ? "4th January 2027" : "21st December 2026"}</span>
             <span><strong>Special Offer:</strong> Up to 20% off</span>
           </div>
 
