@@ -274,8 +274,8 @@
      Anchored top-right; overflow past left edge is hidden by createText z-index:3. */
   position: absolute;
   z-index: 0;
-  right: 0;
-  top: 0;
+  right: -20px;
+  top: -20px;
   left: auto;
   width: 90%;
   height: 0;

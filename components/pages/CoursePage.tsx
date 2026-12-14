@@ -449,7 +449,7 @@ export default function CoursePage({ content }: { content: CoursePageContent }) 
       {features?.map((feature) => (
         <Feature key={feature.title} feature={feature} />
       ))}
-      <Feature feature={portfolio} />
+      {portfolio && <Feature feature={portfolio} />}
 
       {/* ---------- Careers ---------- */}
       <section className={`container ${styles.careers} ${careers.centeredHead ? styles.careersCentered : ""}`}>
