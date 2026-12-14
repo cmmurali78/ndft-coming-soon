@@ -269,17 +269,14 @@
 }
 
 .createYellowCircle {
-  /* Percentage-based so circle fills the right section at any viewport width.
-     width/padding-bottom: 115% of imageWrap width → always covers transparent cutout area.
-     Anchored top-right; overflow past left edge is hidden by createText z-index:3. */
   position: absolute;
   z-index: 0;
-  right: -20px;
-  top: -20px;
+  right: -53%;
+  top: -50%;
   left: auto;
-  width: 90%;
+  width: 150%;
   height: 0;
-  padding-bottom: 90%;
+  padding-bottom: 150%;
   border-radius: 50%;
   background: #FCB614;
 }
