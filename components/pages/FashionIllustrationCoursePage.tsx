@@ -1,6 +1,6 @@
 import Image from "next/image";
 import type { CSSProperties } from "react";
-import EnrolForm from "@/components/sections/EnrolForm";
+import EnrolForm, { type FixedCentre } from "@/components/sections/EnrolForm";
 import {
   fashionIllustrationHandsOnBullets,
   fashionIllustrationSkills,
@@ -104,7 +104,13 @@ const careerBubbles: [left: string, top: number, size: number][] = [
   ["40%", 320, 50],
 ];
 
-export default function FashionIllustrationCoursePage({ content }: { content: CoursePageContent }) {
+export default function FashionIllustrationCoursePage({
+  content,
+  centre,
+}: {
+  content: CoursePageContent;
+  centre?: FixedCentre;
+}) {
   const { hero, stats, overview, learn, handsOn, portfolio, careers, audience, why, faqs } = content;
 
   const isClo3d = content.slug === "professional-certificate-clo-3d";
@@ -202,7 +208,7 @@ export default function FashionIllustrationCoursePage({ content }: { content: Co
             ))}
           </div>
         </div>
-        <EnrolForm stream={content.name} showLead={false} />
+        <EnrolForm stream={content.name} showLead={false} fixedCentre={centre} />
       </section>
 
       {/* â”€â”€ What You Will Learn (cards with sub-items) â”€â”€ */}
@@ -328,7 +334,7 @@ export default function FashionIllustrationCoursePage({ content }: { content: Co
           <DotList items={audience.items} className={base.audienceList} />
           {audience.note && <p style={{ marginTop: 16, paddingLeft: "43px", fontWeight: 700, fontSize: 20 }}>{audience.note}</p>}
         </div>
-        <EnrolForm stream={content.name} showLead={false} />
+        <EnrolForm stream={content.name} showLead={false} fixedCentre={centre} />
       </section>
 
       {/* â”€â”€ Why Choose Naturals ADFT â”€â”€ */}

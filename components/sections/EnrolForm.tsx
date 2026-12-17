@@ -57,7 +57,18 @@ function Select({
   );
 }
 
-export default function EnrolForm({ stream, showLead = true }: { stream: string; showLead?: boolean }) {
+export type FixedCentre = { centre: string; state: string; city: string };
+
+export default function EnrolForm({
+  stream,
+  showLead = true,
+  fixedCentre,
+}: {
+  stream: string;
+  showLead?: boolean;
+  /** When set, the centre is pre-filled and the state/city/centre selects are hidden. */
+  fixedCentre?: FixedCentre;
+}) {
   const [status, setStatus] = useState<Status>("idle");
   const [state, setState] = useState("");
   const [city, setCity] = useState("");
@@ -110,16 +121,29 @@ export default function EnrolForm({ stream, showLead = true }: { stream: string;
             <input name="phone" type="tel" placeholder="Phone Number" autoComplete="tel" pattern="[0-9+ ]{7,16}" title="Digits, spaces and + only" required />
           </label>
           <Select name="profile" label="Profile" options={profileOptions} />
-          <Select name="state" label="State" value={state} options={stateOptions} onChange={selectState} />
-          <Select
-            name="city"
-            label={state ? "City" : "City (choose a state first)"}
-            value={city}
-            options={state ? citiesByState[state] ?? [] : []}
-            onChange={setCity}
-            disabled={!state}
-          />
-          <Select name="centre" label="Centre" options={centreOptions} />
+          {fixedCentre ? (
+            <>
+              <input type="hidden" name="state" value={fixedCentre.state} />
+              <input type="hidden" name="city" value={fixedCentre.city} />
+              <label className={styles.field}>
+                <span className="visually-hidden">Centre</span>
+                <input name="centre" value={fixedCentre.centre} readOnly aria-label="Centre" />
+              </label>
+            </>
+          ) : (
+            <>
+              <Select name="state" label="State" value={state} options={stateOptions} onChange={selectState} />
+              <Select
+                name="city"
+                label={state ? "City" : "City (choose a state first)"}
+                value={city}
+                options={state ? citiesByState[state] ?? [] : []}
+                onChange={setCity}
+                disabled={!state}
+              />
+              <Select name="centre" label="Centre" options={centreOptions} />
+            </>
+          )}
           {status === "error" && (
             <p className={styles.error} role="alert">
               Sorry, something went wrong sending your details. Please try again in a moment.
