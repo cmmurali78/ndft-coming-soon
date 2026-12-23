@@ -1,5 +1,6 @@
 import Image from "next/image";
 import type { CSSProperties } from "react";
+import CampaignChrome from "@/components/ui/CampaignChrome";
 import EnrolForm, { type FixedCentre } from "@/components/sections/EnrolForm";
 import {
   fashionIllustrationHandsOnBullets,
@@ -137,6 +138,7 @@ export default function FashionIllustrationCoursePage({
 
   return (
     <div className={`theme-${content.theme} ${base.page}`} style={pageVars}>
+      {centre && <CampaignChrome />}
 
       {/* â”€â”€ Hero â”€â”€ */}
       <section

@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { Fragment } from "react";
 import type { CSSProperties, ReactNode } from "react";
+import CampaignChrome from "@/components/ui/CampaignChrome";
 import EnrolForm, { type FixedCentre } from "@/components/sections/EnrolForm";
 import type {
   CourseCardGrid,
@@ -380,6 +381,7 @@ export default function CoursePage({ content, centre }: { content: CoursePageCon
 
   return (
     <div className={`theme-${content.theme} ${styles.page}`} style={pageVars}>
+      {centre && <CampaignChrome />}
       {/* ---------- Hero ---------- */}
       <section className={styles.hero}>
         <Photo
