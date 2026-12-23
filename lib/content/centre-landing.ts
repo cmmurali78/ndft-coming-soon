@@ -1,10 +1,18 @@
-/** Fashion-design courses that also get per-centre landing links. */
-export const centreLandingCourseSlugs = [
-  "certificate-fashion-illustration-creative-rendering",
-  "professional-certificate-clo-3d",
-  "certificate-fashion-portfolio-design",
-  "certificate-textile-embellishments-creative-embroidery",
-];
+/** Courses that also get per-centre landing links (for paid campaigns), per stream. */
+export const centreLandingCourseSlugs: Record<string, string[]> = {
+  "/fashion-design": [
+    "certificate-fashion-illustration-creative-rendering",
+    "professional-certificate-clo-3d",
+    "certificate-fashion-portfolio-design",
+    "certificate-textile-embellishments-creative-embroidery",
+    "advanced-diploma-fashion-costume-design-ai",
+    "professional-diploma-fashion-design",
+  ],
+  "/interior-spatial": [
+    "advanced-diploma-interior-spatial-design-ai",
+    "professional-diploma-interior-design-space-planning",
+  ],
+};
 
 export type CentreLanding = { slug: string; centre: string; state: string; city: string };
 

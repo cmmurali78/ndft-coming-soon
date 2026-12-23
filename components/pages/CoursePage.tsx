@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { Fragment } from "react";
 import type { CSSProperties, ReactNode } from "react";
-import EnrolForm from "@/components/sections/EnrolForm";
+import EnrolForm, { type FixedCentre } from "@/components/sections/EnrolForm";
 import type {
   CourseCardGrid,
   CourseColumn,
@@ -364,7 +364,7 @@ function maskStyle(mask: NonNullable<CoursePageContent["hero"]["mask"]>, box: Co
   return { mask: value, WebkitMask: value };
 }
 
-export default function CoursePage({ content }: { content: CoursePageContent }) {
+export default function CoursePage({ content, centre }: { content: CoursePageContent; centre?: FixedCentre }) {
   const { hero, stats, overview, learn, hybrid, handsOn, features, portfolio, careers, audience, why, faqs } = content;
   const box = hero.imageBox;
   const heroHeight = hero.height ?? 437;
@@ -468,7 +468,7 @@ export default function CoursePage({ content }: { content: CoursePageContent }) 
           {audience.subtitle && <p className={styles.lead}>{audience.subtitle}</p>}
           <DotList items={audience.items} className={styles.audienceList} />
         </div>
-        <EnrolForm stream={content.name} />
+        <EnrolForm stream={content.name} fixedCentre={centre} />
       </section>
 
       {/* ---------- Why choose ---------- */}
